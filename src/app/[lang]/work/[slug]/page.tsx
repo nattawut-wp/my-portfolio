@@ -5,46 +5,49 @@ import { notFound } from "next/navigation";
 import { FadeIn, RevealText } from "@/components/motion";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { projects } from "@/data/site";
+import { projectMedia } from "@/data/site";
+import { hasLocale, locales } from "@/i18n/config";
+import { getDictionary, getProject } from "@/i18n/dictionaries";
 
-// [slug] ในชื่อโฟลเดอร์ = ส่วนของ URL ที่เปลี่ยนได้ เช่น /work/vessel, /work/lumen
-// หน้านี้ "หน้าเดียว" ใช้แสดงได้ทุกโปรเจกต์
+// [slug] ในชื่อโฟลเดอร์ = ส่วนของ URL ที่เปลี่ยนได้ เช่น /en/work/vessel, /th/work/lumen
+// หน้านี้ "หน้าเดียว" ใช้แสดงได้ทุกโปรเจกต์ ทุกภาษา
 
-// บอก Next.js ล่วงหน้าว่ามี slug อะไรบ้าง → สร้างเป็นหน้า HTML ตอน build (เร็วมาก)
+// บอก Next.js ล่วงหน้าว่ามีหน้าไหนบ้าง (2 ภาษา × 4 โปรเจกต์) → สร้างเป็น HTML ตอน build
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return locales.flatMap((lang) => projectMedia.map((p) => ({ lang, slug: p.slug })));
 }
 
-export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
-  return { title: project?.title ?? "Not found", description: project?.summary };
+export async function generateMetadata({ params }: PageProps<"/[lang]/work/[slug]">): Promise<Metadata> {
+  const { lang, slug } = await params;
+  const found = hasLocale(lang) ? getProject(lang, slug) : null;
+  return { title: found?.project.title ?? "Not found", description: found?.project.summary };
 }
 
-export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {
-  const { slug } = await params;
-  const index = projects.findIndex((p) => p.slug === slug);
-  if (index === -1) notFound(); // ไม่เจอโปรเจกต์ → หน้า 404
+export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[slug]">) {
+  const { lang, slug } = await params;
+  if (!hasLocale(lang)) notFound();
+  const found = getProject(lang, slug);
+  if (!found) notFound(); // ไม่เจอโปรเจกต์ → หน้า 404
 
-  const project = projects[index];
-  const next = projects[(index + 1) % projects.length]; // โปรเจกต์ถัดไป (วนกลับไปอันแรก)
+  const { project, next } = found;
+  const { ui } = getDictionary(lang);
 
   const overview = [
-    { label: "Client", value: project.client },
-    { label: "Year", value: project.year },
-    { label: "Role", value: project.role },
-    { label: "Disciplines", value: project.tags },
+    { label: ui.overview.client, value: project.client },
+    { label: ui.overview.year, value: project.year },
+    { label: ui.overview.role, value: project.role },
+    { label: ui.overview.disciplines, value: project.tags },
   ];
 
   return (
     <article className="mx-auto max-w-[1440px] px-4 pt-28 sm:px-8 sm:pt-36">
-      <Link href="/work" className="text-sm text-muted-foreground hover:text-foreground">
-        ← All work
+      <Link href={`/${lang}/work`} className="text-sm text-muted-foreground hover:text-foreground">
+        ← {ui.allWork}
       </Link>
 
       <div className="mt-10 flex flex-wrap items-center gap-3">
         <Badge variant="outline" className="rounded-full">
-          Case study
+          {ui.caseStudy}
         </Badge>
         <span className="text-sm text-muted-foreground">
           {project.client} · {project.year}
@@ -65,7 +68,14 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
 
       <FadeIn className="mt-16">
         <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-muted">
-          <Image src={project.cover} alt={`${project.title} project cover`} fill priority sizes="100vw" className="object-cover" />
+          <Image
+            src={project.cover}
+            alt={`${project.title} ${ui.coverAlt}`}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
         </div>
       </FadeIn>
 
@@ -79,9 +89,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             </div>
           ))}
         </dl>
-        <p className="text-3xl leading-tight font-medium tracking-[-0.03em] md:col-span-8 sm:text-4xl">
-          {project.lead}
-        </p>
+        <p className="text-3xl leading-tight font-medium tracking-[-0.03em] md:col-span-8 sm:text-4xl">{project.lead}</p>
       </section>
 
       <Separator className="my-24" />
@@ -104,7 +112,13 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             {project.images[i] && (
               <FadeIn>
                 <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-muted">
-                  <Image src={project.images[i]} alt={`${project.title} detail`} fill sizes="100vw" className="object-cover" />
+                  <Image
+                    src={project.images[i]}
+                    alt={`${project.title} ${ui.detailAlt}`}
+                    fill
+                    sizes="100vw"
+                    className="object-cover"
+                  />
                 </div>
               </FadeIn>
             )}
@@ -113,8 +127,8 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
       </div>
 
       {/* Next project */}
-      <Link href={`/work/${next.slug}`} className="group mt-32 block border-t pt-10">
-        <p className="text-[11px] tracking-[0.18em] text-muted-foreground uppercase">Next project</p>
+      <Link href={`/${lang}/work/${next.slug}`} className="group mt-32 block border-t pt-10">
+        <p className="text-[11px] tracking-[0.18em] text-muted-foreground uppercase">{ui.nextProject}</p>
         <p className="mt-4 flex items-center justify-between text-5xl font-medium tracking-[-0.04em] transition-colors group-hover:text-accent sm:text-8xl">
           {next.title}
           <span className="transition-transform group-hover:translate-x-2">→</span>

@@ -1,24 +1,36 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { notFound } from "next/navigation";
 import { FadeIn, RevealText } from "@/components/motion";
 import { SectionLabel } from "@/components/section-label";
-import { about, site } from "@/data/site";
+import { site } from "@/data/site";
+import { hasLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 
-export const metadata: Metadata = { title: "About" };
+export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
+  const { lang } = await params;
+  return { title: hasLocale(lang) ? getDictionary(lang).nav[2] : "About" };
+}
 
-// หน้า About (URL: "/about")
-export default function AboutPage() {
+// หน้า About (URL: "/en/about" หรือ "/th/about")
+export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+
+  const { about, profile, ui } = getDictionary(lang);
+
   return (
     <div className="mx-auto max-w-[1440px] px-4 pt-28 sm:px-8 sm:pt-36">
       {/* Intro */}
       <section className="grid gap-12 md:grid-cols-12">
         <div className="md:col-span-7">
           <SectionLabel>
-            {site.city}, {site.country}
+            {profile.city}, {profile.country}
           </SectionLabel>
           <RevealText
             as="h1"
             text={about.headline}
+            locale={lang}
             className="mt-6 text-5xl leading-[0.95] font-medium tracking-[-0.05em] sm:text-8xl"
           />
           <p className="mt-10 max-w-xl text-xl leading-snug sm:text-[22px]">{about.intro}</p>
@@ -36,8 +48,8 @@ export default function AboutPage() {
         <FadeIn delay={0.3} className="md:col-span-5">
           <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-muted">
             <Image
-              src="/images/portrait-about.jpg"
-              alt={`Portrait of ${site.name} against a dark background`}
+              src={site.portraitAbout}
+              alt={ui.portraitAlt}
               fill
               priority
               sizes="(min-width: 768px) 40vw, 100vw"
@@ -48,14 +60,14 @@ export default function AboutPage() {
             <span>
               {site.name}, {site.year}
             </span>
-            <span>{site.city}</span>
+            <span>{profile.city}</span>
           </div>
         </FadeIn>
       </section>
 
       {/* The short version */}
       <section className="mt-40 grid gap-8 md:grid-cols-12">
-        <SectionLabel className="md:col-span-4">The short version</SectionLabel>
+        <SectionLabel className="md:col-span-4">{about.shortVersion}</SectionLabel>
         <div className="space-y-6 text-xl leading-relaxed md:col-span-7 md:col-start-6">
           {about.story.map((p, i) => (
             <FadeIn key={i}>
@@ -69,16 +81,17 @@ export default function AboutPage() {
       <section className="mt-40">
         <RevealText
           as="blockquote"
-          text={`“${about.quote.text}”`}
+          text={`“${about.quote}”`}
+          locale={lang}
           className="max-w-5xl text-3xl leading-[1.1] font-medium tracking-[-0.03em] sm:text-6xl"
         />
-        <p className="mt-6 text-sm text-muted-foreground">{about.quote.source}</p>
+        <p className="mt-6 text-sm text-muted-foreground">{about.quoteSource}</p>
       </section>
 
       {/* How I work */}
       <section className="mt-40">
-        <SectionLabel>How I work</SectionLabel>
-        <h2 className="mt-6 text-4xl font-medium tracking-[-0.04em] sm:text-5xl">Three rules I keep coming back to.</h2>
+        <SectionLabel>{about.howLabel}</SectionLabel>
+        <h2 className="mt-6 text-4xl font-medium tracking-[-0.04em] sm:text-5xl">{about.howTitle}</h2>
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {about.principles.map((p, i) => (
             <FadeIn key={p.title} delay={i * 0.12}>
@@ -94,8 +107,8 @@ export default function AboutPage() {
 
       {/* Experience */}
       <section className="mt-40">
-        <SectionLabel>Experience</SectionLabel>
-        <h2 className="mt-6 text-4xl font-medium tracking-[-0.04em] sm:text-5xl">Selected roles, 2017 — 2026</h2>
+        <SectionLabel>{about.experienceLabel}</SectionLabel>
+        <h2 className="mt-6 text-4xl font-medium tracking-[-0.04em] sm:text-5xl">{about.experienceTitle}</h2>
         <ul className="mt-14 border-t">
           {about.experience.map((job) => (
             <li
@@ -113,8 +126,8 @@ export default function AboutPage() {
 
       {/* Capabilities */}
       <section className="mt-40">
-        <SectionLabel>Capabilities</SectionLabel>
-        <h2 className="mt-6 text-4xl font-medium tracking-[-0.04em] sm:text-5xl">What I can take off your plate</h2>
+        <SectionLabel>{about.capabilitiesLabel}</SectionLabel>
+        <h2 className="mt-6 text-4xl font-medium tracking-[-0.04em] sm:text-5xl">{about.capabilitiesTitle}</h2>
         <div className="mt-14 grid gap-x-12 gap-y-10 md:grid-cols-2">
           {about.capabilities.map((c) => (
             <FadeIn key={c.title}>
