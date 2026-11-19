@@ -11,8 +11,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-  --font-heading: var(--font-inter);
+  /* Inter สำหรับภาษาอังกฤษ → ถ้าเจอตัวอักษรไทยจะใช้ Noto Sans Thai แทน */
+  --font-sans: var(--font-inter), var(--font-thai), sans-serif;
+  --font-heading: var(--font-inter), var(--font-thai), sans-serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -38,8 +39,35 @@
   --radius-2xl: calc(var(--radius) * 1.8);
 }
 
-/* ===== สีของเว็บ (ดึงมาจากดีไซน์ Framer ต้นฉบับ) — อยากเปลี่ยนโทน แก้ตรงนี้ ===== */
+/* ===== สีของเว็บ — อยากเปลี่ยนโทน แก้ตรงนี้ ===== */
+
+/* โหมดสว่าง (light) */
 :root {
+  --background: #f4f1ea; /* พื้นหลังสีครีม */
+  --foreground: #0a0a0b; /* ตัวหนังสือดำ */
+  --card: #ebe7de;
+  --card-foreground: #0a0a0b;
+  --popover: #f4f1ea;
+  --popover-foreground: #0a0a0b;
+  --primary: #0a0a0b;
+  --primary-foreground: #f4f1ea;
+  --secondary: #e4dfd4;
+  --secondary-foreground: #0a0a0b;
+  --muted: #e4dfd4;
+  --muted-foreground: #5a5955;
+  --subtle: #8b887f;
+  --accent: #ff5a2b;
+  --accent-foreground: #0a0a0b;
+  --live: #2f9e55;
+  --destructive: #d9431a;
+  --border: #d6d0c4;
+  --input: #c9c4ba;
+  --ring: #ff5a2b;
+  --radius: 0.75rem;
+}
+
+/* โหมดมืด (dark) — สีจากดีไซน์ Framer ต้นฉบับ, เป็นค่าเริ่มต้นของเว็บ */
+.dark {
   --background: #0a0a0b; /* พื้นหลังดำ */
   --foreground: #f4f1ea; /* ตัวหนังสือสีครีม */
   --card: #101012;
@@ -60,7 +88,17 @@
   --border: #27272b;
   --input: #27272b;
   --ring: #ff5a2b;
-  --radius: 0.75rem;
+}
+
+/* ภาษาไทยมีสระบน-ล่าง: ถ้าบีบตัวอักษร/บรรทัดแน่นแบบภาษาอังกฤษ สระจะชนกัน */
+:lang(th) [class*="tracking-[-"] {
+  letter-spacing: -0.01em;
+}
+:lang(th) [class*="leading-[0."] {
+  line-height: 1.2;
+}
+:lang(th) [class*="tracking-[0.18em]"] {
+  letter-spacing: 0.04em; /* ป้ายตัวเล็กแบบ "SELECTED WORK" — ภาษาไทยห่างมากจะดูเหมือนตัวอักษรแยกกัน */
 }
 
 @layer base {

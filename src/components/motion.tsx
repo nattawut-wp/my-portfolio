@@ -2,6 +2,7 @@
 // "use client" = component นี้ทำงานบน browser (เพราะต้องรู้ว่าผู้ใช้ scroll มาถึงหรือยัง)
 
 import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
+import { segmentText } from "@/lib/segment";
 import { cn } from "@/lib/utils";
 
 // Hook เล็ก ๆ: คืนค่า true เมื่อ element โผล่เข้ามาในจอ (ครั้งแรก)
@@ -28,42 +29,44 @@ function useInView<T extends Element>() {
   return { ref, inView };
 }
 
-/** ข้อความที่ตัวอักษรค่อย ๆ ลอยขึ้นทีละตัว (เหมือนใน Framer) */
+/** ข้อความที่ตัวอักษรค่อย ๆ ลอยขึ้นทีละตัว (เหมือนใน Framer) — รองรับภาษาไทย */
 export function RevealText({
   text,
+  locale = "en",
   as: Tag = "h2",
   className,
   delay = 0,
 }: {
   text: string;
+  locale?: string; // ภาษาของข้อความ ใช้ตัดคำ/ตัวอักษรให้ถูก (สำคัญมากกับภาษาไทย)
   as?: ElementType;
   className?: string;
   delay?: number; // หน่วงก่อนเริ่ม (วินาที)
 }) {
   const { ref, inView } = useInView<HTMLElement>();
-  const words = text.split(" ");
-  let index = 0;
 
-  return (
-    <Tag ref={ref} className={cn(inView && "is-visible", className)} aria-label={text}>
-      {words.map((word, w) => (
+  // ก่อนเลื่อนมาถึง: แสดงข้อความทั้งก้อนแบบซ่อนไว้ (server กับ browser จะได้ HTML ตรงกัน)
+  // พอเลื่อนมาถึง: ค่อยแบ่งเป็นตัวอักษรแล้วเล่น animation
+  let index = 0;
+  const content = inView
+    ? segmentText(text, locale).map((letters, w) => (
         // แต่ละคำห่อด้วย span ที่ไม่ยอมตัดบรรทัดกลางคำ
-        <span key={w} aria-hidden className="inline-block whitespace-nowrap">
-          {Array.from(word).map((char) => {
+        <span key={w} aria-hidden className="inline-block whitespace-pre">
+          {letters.map((char) => {
             const i = index++;
             return (
-              <span
-                key={i}
-                className="letter"
-                style={{ animationDelay: `${delay + i * 0.025}s` }}
-              >
+              <span key={i} className="letter" style={{ animationDelay: `${delay + i * 0.025}s` }}>
                 {char}
               </span>
             );
           })}
-          {w < words.length - 1 && " "}
         </span>
-      ))}
+      ))
+    : <span aria-hidden className="letter">{text}</span>;
+
+  return (
+    <Tag ref={ref} className={cn(inView && "is-visible", className)} aria-label={text}>
+      {content}
     </Tag>
   );
 }

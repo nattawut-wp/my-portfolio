@@ -1,23 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { FadeIn, RevealText } from "@/components/motion";
 import { ProjectCard } from "@/components/project-card";
 import { LiveDot, SectionLabel } from "@/components/section-label";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { clients, projects, site, testimonials } from "@/data/site";
+import { site } from "@/data/site";
+import { hasLocale } from "@/i18n/config";
+import { getDictionary, getProjects } from "@/i18n/dictionaries";
 
-// หน้าแรก (URL: "/")
-export default function HomePage() {
+// หน้าแรก (URL: "/en" หรือ "/th")
+export default async function HomePage({ params }: PageProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+
+  const dict = getDictionary(lang);
+  const { profile, home, ui, clients, testimonials } = dict;
+  const projects = getProjects(lang);
+
   return (
     <>
       {/* ===== 1) Hero ===== */}
       <section className="mx-auto max-w-[1440px] px-4 pt-28 sm:px-8 sm:pt-36">
-        <div className="flex items-center justify-between text-[11px] tracking-[0.18em] text-muted-foreground uppercase">
+        <div className="flex items-center justify-between gap-4 text-[11px] tracking-[0.18em] text-muted-foreground uppercase">
           <span>
-            {site.role} — {site.city}
+            {profile.role} — {profile.city}
           </span>
-          <span>Portfolio · {site.year}</span>
+          <span>
+            {home.portfolio} · {site.year}
+          </span>
         </div>
 
         <RevealText
@@ -28,23 +40,19 @@ export default function HomePage() {
 
         <div className="mt-12 grid gap-10 md:grid-cols-12">
           <FadeIn delay={0.4} className="md:col-span-5">
-            <p className="text-xl leading-snug text-pretty sm:text-[22px]">{site.intro}</p>
+            <p className="text-xl leading-snug text-pretty sm:text-[22px]">{profile.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               {/* nativeButton={false} + render = ให้ปุ่ม shadcn กลายเป็นลิงก์ */}
-              <Button
-                nativeButton={false}
-                render={<Link href="/work" />}
-                className="h-11 rounded-full px-6 text-sm"
-              >
-                See selected work
+              <Button nativeButton={false} render={<Link href={`/${lang}/work`} />} className="h-11 rounded-full px-6 text-sm">
+                {home.seeWork}
               </Button>
               <Button
                 nativeButton={false}
-                render={<Link href="/about" />}
+                render={<Link href={`/${lang}/about`} />}
                 variant="outline"
                 className="h-11 rounded-full px-6 text-sm"
               >
-                More about me
+                {home.moreAbout}
               </Button>
             </div>
           </FadeIn>
@@ -52,17 +60,17 @@ export default function HomePage() {
           <FadeIn delay={0.6} className="md:col-span-6 md:col-start-7">
             <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-muted">
               <Image
-                src="/images/portrait.jpg"
-                alt={`Portrait of ${site.name}, ${site.role.toLowerCase()}`}
+                src={site.portrait}
+                alt={ui.portraitAlt}
                 fill
                 priority
                 sizes="(min-width: 768px) 50vw, 100vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent from-40% to-background/60" />
-              <div className="absolute inset-x-5 bottom-5 flex justify-between text-xs text-foreground/80">
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent from-40% to-black/60" />
+              <div className="absolute inset-x-5 bottom-5 flex justify-between text-xs text-white/80">
                 <span>
-                  {site.name}, {site.city}
+                  {site.name}, {profile.city}
                 </span>
                 <span>{site.year}</span>
               </div>
@@ -73,18 +81,17 @@ export default function HomePage() {
 
       {/* ===== 2) Selected work ===== */}
       <section className="mx-auto max-w-[1440px] px-4 pt-40 sm:px-8">
-        <SectionLabel>Selected work</SectionLabel>
+        <SectionLabel>{home.workLabel}</SectionLabel>
         <div className="mt-6 flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <RevealText
-            text="A few things I’ve shipped lately."
+            text={home.workTitle}
+            locale={lang}
             className="max-w-3xl text-4xl font-medium tracking-[-0.04em] sm:text-6xl"
           />
           <div className="max-w-sm space-y-4">
-            <p className="text-muted-foreground">
-              Four projects, chosen because each one taught me something about how software should behave.
-            </p>
-            <Link href="/work" className="inline-block text-sm hover:text-accent">
-              All work ↗
+            <p className="text-muted-foreground">{home.workIntro}</p>
+            <Link href={`/${lang}/work`} className="inline-block text-sm hover:text-accent">
+              {home.allWorkLink}
             </Link>
           </div>
         </div>
@@ -92,7 +99,7 @@ export default function HomePage() {
         <div className="mt-16 grid gap-x-6 gap-y-16 md:grid-cols-2">
           {projects.map((project, i) => (
             <FadeIn key={project.slug} delay={(i % 2) * 0.15}>
-              <ProjectCard project={project} />
+              <ProjectCard project={project} locale={lang} coverAlt={ui.coverAlt} />
             </FadeIn>
           ))}
         </div>
@@ -100,9 +107,10 @@ export default function HomePage() {
 
       {/* ===== 3) Clients ===== */}
       <section className="mx-auto max-w-[1440px] px-4 pt-40 sm:px-8">
-        <SectionLabel>Clients &amp; collaborators</SectionLabel>
+        <SectionLabel>{home.clientsLabel}</SectionLabel>
         <RevealText
-          text="Six teams whose products I know by heart."
+          text={home.clientsTitle}
+          locale={lang}
           className="mt-6 max-w-3xl text-4xl font-medium tracking-[-0.04em] sm:text-6xl"
         />
         <div className="mt-16 grid grid-cols-2 border-t md:grid-cols-3">
@@ -121,11 +129,12 @@ export default function HomePage() {
 
       {/* ===== 4) Testimonials ===== */}
       <section className="mx-auto max-w-[1440px] px-4 pt-40 sm:px-8">
-        <SectionLabel>Kind words</SectionLabel>
+        <SectionLabel>{home.kindWords}</SectionLabel>
         <figure className="mt-10">
           <RevealText
             as="blockquote"
             text={`“${testimonials[0].quote}”`}
+            locale={lang}
             className="max-w-5xl text-3xl leading-[1.15] font-medium tracking-[-0.03em] sm:text-5xl"
           />
           <figcaption className="mt-8 text-sm">
@@ -150,37 +159,35 @@ export default function HomePage() {
       {/* ===== 5) Contact ===== */}
       <section className="mx-auto max-w-[1440px] px-4 pt-40 sm:px-8">
         <div className="rounded-3xl border bg-card p-8 sm:p-14">
-          <SectionLabel>Contact</SectionLabel>
+          <SectionLabel>{home.contactLabel}</SectionLabel>
           <div className="mt-6 grid gap-10 md:grid-cols-2 md:items-end">
             <div>
               <RevealText
-                text="Tell me what you’re building."
+                text={home.contactTitle}
+                locale={lang}
                 className="text-4xl font-medium tracking-[-0.04em] sm:text-6xl"
               />
-              <p className="mt-6 max-w-md text-muted-foreground">
-                I take on two projects at a time and I like a long runway. If the deadline is next week, I’ll
-                tell you honestly.
-              </p>
+              <p className="mt-6 max-w-md text-muted-foreground">{home.contactText}</p>
             </div>
             <div className="space-y-6 md:justify-self-end">
               <div>
-                <p className="text-xs text-muted-foreground">Email</p>
+                <p className="text-xs text-muted-foreground">{home.email}</p>
                 <a href={`mailto:${site.email}`} className="text-lg hover:text-accent">
                   {site.email}
                 </a>
               </div>
               <div>
-                <p className="text-xs text-muted-foreground">Availability</p>
+                <p className="text-xs text-muted-foreground">{home.availability}</p>
                 <p className="flex items-center gap-2 text-lg">
-                  <LiveDot /> {site.availability}
+                  <LiveDot /> {profile.availability}
                 </p>
               </div>
               <Button
                 nativeButton={false}
-                render={<Link href="/contact" />}
+                render={<Link href={`/${lang}/contact`} />}
                 className="h-11 rounded-full bg-accent px-6 text-sm text-accent-foreground hover:bg-accent/85"
               >
-                Start a conversation ↗
+                {home.startConversation}
               </Button>
             </div>
           </div>

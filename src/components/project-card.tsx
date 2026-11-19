@@ -1,15 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Project } from "@/data/site";
+import type { Locale } from "@/i18n/config";
+import type { Project } from "@/i18n/dictionaries";
 
 // การ์ดโปรเจกต์ 1 ใบ — ใช้ทั้งหน้าแรกและหน้า Work
-export function ProjectCard({ project, priority = false }: { project: Project; priority?: boolean }) {
+export function ProjectCard({
+  project,
+  locale,
+  coverAlt,
+  priority = false,
+}: {
+  project: Project;
+  locale: Locale;
+  coverAlt: string;
+  priority?: boolean;
+}) {
   return (
-    <Link href={`/work/${project.slug}`} className="group block">
+    <Link href={`/${locale}/work/${project.slug}`} className="group block">
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
         <Image
           src={project.cover}
-          alt={`${project.title} project cover`}
+          alt={`${project.title} ${coverAlt}`}
           fill
           priority={priority}
           sizes="(min-width: 768px) 50vw, 100vw"
