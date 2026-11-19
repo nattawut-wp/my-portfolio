@@ -31,6 +31,7 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
   --color-subtle: var(--subtle);
+  --color-soft: var(--soft);
   --color-live: var(--live);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -56,6 +57,7 @@
   --muted: #e4dfd4;
   --muted-foreground: #5a5955;
   --subtle: #8b887f;
+  --soft: #3a3a3e; /* ตัวหนังสือรอง (เข้มกว่า muted) */
   --accent: #ff5a2b;
   --accent-foreground: #0a0a0b;
   --live: #2f9e55;
@@ -81,6 +83,7 @@
   --muted: #18181b;
   --muted-foreground: #8b887f; /* ตัวหนังสือสีจาง */
   --subtle: #5a5955;
+  --soft: #c9c4ba; /* ตัวหนังสือรอง สีครีมเทา (ใช้กับคำพูด/ย่อหน้า) */
   --accent: #ff5a2b; /* สีส้ม จุดเด่น */
   --accent-foreground: #0a0a0b;
   --live: #7bd88f; /* จุดเขียว "ว่างรับงาน" */

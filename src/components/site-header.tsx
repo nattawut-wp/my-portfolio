@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { Container } from "@/components/layout";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { site } from "@/data/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { isActive } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -24,10 +26,11 @@ export function SiteHeader({ locale, nav, ui, email }: Props) {
   const home = nav[0].href;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 bg-gradient-to-b from-background/90 to-transparent backdrop-blur-[2px]">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-4 sm:px-8">
-        <Link href={home} className="text-[15px] font-medium tracking-tight">
+    <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur-md">
+      <Container className="flex h-[72px] items-center justify-between gap-4 sm:h-[83px]">
+        <Link href={home} className="flex items-center gap-2 text-[17px] font-medium tracking-[-0.01em] whitespace-nowrap">
           {site.name}
+          <span className="size-1.5 rounded-full bg-accent" />
         </Link>
 
         <div className="flex items-center gap-2 sm:gap-3">
@@ -36,38 +39,47 @@ export function SiteHeader({ locale, nav, ui, email }: Props) {
 
           {/* Sheet = เมนูเลื่อนออกมาจากด้านขวา (component จาก shadcn/ui) */}
           <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger className="group ml-1 flex items-center gap-2 text-[15px] font-medium">
-              {ui.menu}
-              <span className="size-1.5 rounded-full bg-accent transition-transform group-hover:scale-150" />
+            <SheetTrigger
+              aria-label={ui.menu}
+              className="flex h-9 items-center gap-3 rounded-full border px-3.5 text-[11px] font-semibold tracking-[0.18em] uppercase transition-colors hover:bg-muted sm:px-5"
+            >
+              {/* จอเล็ก: โชว์แค่ไอคอน / จอใหญ่: โชว์คำว่า MENU ด้วย */}
+              <span className="hidden sm:inline">{ui.menu}</span>
+              {/* ไอคอนเมนู 2 ขีด (ขีดล่างสั้นกว่า) */}
+              <span aria-hidden className="flex w-4 flex-col items-end gap-[3px]">
+                <span className="h-px w-4 bg-current" />
+                <span className="h-px w-2.5 bg-current" />
+              </span>
             </SheetTrigger>
 
             <SheetContent side="right" className="w-full border-border bg-background p-8 sm:max-w-md">
-              <SheetTitle className="text-[11px] font-normal tracking-[0.18em] text-muted-foreground uppercase">
-                {ui.index}
+              <SheetTitle>
+                <span className="text-[11px] font-medium tracking-[0.18em] text-muted-foreground uppercase">
+                  {ui.index}
+                </span>
               </SheetTitle>
 
-              <nav className="mt-10 flex flex-col gap-2">
-                {nav.map((item, i) => {
-                  const active = item.href === home ? pathname === home : pathname.startsWith(item.href);
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setOpen(false)}
-                      className={cn(
-                        "group flex items-baseline gap-4 text-5xl font-medium tracking-[-0.03em] transition-colors",
-                        active ? "text-foreground" : "text-subtle hover:text-foreground",
-                      )}
-                    >
-                      <span className="text-xs tracking-normal text-muted-foreground">0{i + 1}</span>
-                      {item.label}
-                    </Link>
-                  );
-                })}
+              <nav className="mt-10 flex flex-col gap-3">
+                {nav.map((item, i) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      "flex items-baseline gap-4 text-4xl tracking-[-0.03em] transition-colors",
+                      isActive(pathname, item.href, home) ? "text-foreground" : "text-subtle hover:text-foreground",
+                    )}
+                  >
+                    <span className="text-xs tracking-normal text-muted-foreground">0{i + 1}</span>
+                    {item.label}
+                  </Link>
+                ))}
               </nav>
 
               <div className="mt-auto space-y-3 text-sm">
-                <p className="text-muted-foreground">{ui.elsewhere}</p>
+                <p className="text-[11px] font-medium tracking-[0.18em] text-muted-foreground uppercase">
+                  {ui.elsewhere}
+                </p>
                 <div className="flex gap-5">
                   {site.socials.map((s) => (
                     <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="hover:text-accent">
@@ -82,7 +94,7 @@ export function SiteHeader({ locale, nav, ui, email }: Props) {
             </SheetContent>
           </Sheet>
         </div>
-      </div>
+      </Container>
     </header>
   );
 }

@@ -1,63 +1,79 @@
+"use client";
+
 import Link from "next/link";
-import { RevealText } from "@/components/motion";
-import { Separator } from "@/components/ui/separator";
+import { usePathname } from "next/navigation";
+import { Container, Eyebrow } from "@/components/layout";
 import { site } from "@/data/site";
-import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { isActive } from "@/lib/nav";
+import { cn } from "@/lib/utils";
 
 type Props = {
-  locale: Locale;
   nav: { label: string; href: string }[];
   dict: Dictionary;
 };
 
-// Footer ใช้ทุกหน้า: ส่วน "Next project" + ลิงก์ + copyright
-export function SiteFooter({ locale, nav, dict }: Props) {
+// Footer ใช้ทุกหน้า: "Next project" + ลิงก์ (หน้าที่เปิดอยู่จะเป็นสีขาว) + แถบ copyright
+export function SiteFooter({ nav, dict }: Props) {
+  const pathname = usePathname();
   const { ui, profile } = dict;
+  const home = nav[0].href;
+
   return (
-    <footer className="mx-auto max-w-[1440px] px-4 pt-32 pb-8 sm:px-8">
-      <p className="text-[11px] tracking-[0.18em] text-muted-foreground uppercase">{ui.nextProject}</p>
-      <RevealText
-        text={ui.footerCta}
-        locale={locale}
-        className="mt-6 max-w-5xl text-5xl font-medium tracking-[-0.04em] text-balance sm:text-7xl lg:text-[96px] lg:leading-[0.95]"
-      />
-      <a
-        href={`mailto:${site.email}`}
-        className="mt-10 inline-flex items-center gap-3 text-xl text-muted-foreground transition-colors hover:text-accent sm:text-2xl"
-      >
-        {site.email} <span aria-hidden>↗</span>
-      </a>
-
-      <Separator className="mt-24 mb-10" />
-
-      <div className="grid grid-cols-2 gap-10 text-sm sm:grid-cols-4">
-        <div className="space-y-3">
-          <p className="text-muted-foreground">{ui.index}</p>
-          {nav.map((item) => (
-            <Link key={item.href} href={item.href} className="block hover:text-accent">
-              {item.label}
-            </Link>
-          ))}
+    <footer className="border-t">
+      <Container className="flex flex-col justify-between gap-12 py-20 md:flex-row">
+        <div className="max-w-md">
+          <Eyebrow>{ui.nextProject}</Eyebrow>
+          <p className="mt-4 text-2xl leading-snug tracking-[-0.02em] sm:text-[27px]">{ui.footerCta}</p>
+          <a href={`mailto:${site.email}`} className="mt-5 inline-block text-[17px] hover:text-accent">
+            {site.email}
+          </a>
         </div>
-        <div className="space-y-3">
-          <p className="text-muted-foreground">{ui.elsewhere}</p>
-          {site.socials.map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="block hover:text-accent">
-              {s.label}
-            </a>
-          ))}
-        </div>
-      </div>
 
-      <div className="mt-20 flex flex-col justify-between gap-2 text-xs text-muted-foreground sm:flex-row">
-        <p>
-          © {site.year} {site.name}. {ui.rights}
-        </p>
-        <p>
-          {profile.city}, {profile.country} — {site.coordinates}
-        </p>
-      </div>
+        <div className="flex gap-16 text-[15px] sm:gap-[72px]">
+          <div className="space-y-3">
+            <Eyebrow className="mb-4">{ui.index}</Eyebrow>
+            {nav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "block transition-colors",
+                  isActive(pathname, item.href, home) ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+          <div className="space-y-3">
+            <Eyebrow className="mb-4">{ui.elsewhere}</Eyebrow>
+            {site.socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                className="block text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {s.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </Container>
+
+      <Container>
+        <div className="flex flex-col justify-between gap-2 border-t py-8 text-[13px] text-muted-foreground sm:flex-row">
+          <p>
+            © {site.year} {site.name}. {ui.rights}
+          </p>
+          <p>
+            {profile.city}, {profile.country} — {site.coordinates}
+          </p>
+          <p>{ui.builtWith}</p>
+        </div>
+      </Container>
     </footer>
   );
 }

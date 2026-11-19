@@ -1,11 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Container, Eyebrow, FramedImage, LiveDot, Section } from "@/components/layout";
 import { FadeIn, RevealText } from "@/components/motion";
-import { ProjectCard } from "@/components/project-card";
-import { LiveDot, SectionLabel } from "@/components/section-label";
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { site } from "@/data/site";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary, getProjects } from "@/i18n/dictionaries";
@@ -15,184 +12,195 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
 
-  const dict = getDictionary(lang);
-  const { profile, home, ui, clients, testimonials } = dict;
+  const { profile, home, ui, clients, testimonials } = getDictionary(lang);
   const projects = getProjects(lang);
 
   return (
     <>
       {/* ===== 1) Hero ===== */}
-      <section className="mx-auto max-w-[1440px] px-4 pt-28 sm:px-8 sm:pt-36">
-        <div className="flex items-center justify-between gap-4 text-[11px] tracking-[0.18em] text-muted-foreground uppercase">
-          <span>
-            {profile.role} — {profile.city}
-          </span>
-          <span>
-            {home.portfolio} · {site.year}
-          </span>
-        </div>
+      <section className="pt-16 pb-20 sm:pt-[140px] sm:pb-[80px]">
+        <Container>
+          <div className="flex items-center justify-between gap-4">
+            <Eyebrow className="flex items-center gap-2.5">
+              <LiveDot />
+              {profile.role} — {profile.city}
+            </Eyebrow>
+            <Eyebrow className="hidden sm:block">
+              {home.portfolio} · {site.year}
+            </Eyebrow>
+          </div>
 
-        <RevealText
-          as="h1"
-          text={site.name}
-          className="mt-6 text-[17vw] leading-[0.85] font-medium tracking-[-0.06em] lg:text-[200px]"
-        />
-
-        <div className="mt-12 grid gap-10 md:grid-cols-12">
-          <FadeIn delay={0.4} className="md:col-span-5">
-            <p className="text-xl leading-snug text-pretty sm:text-[22px]">{profile.intro}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              {/* nativeButton={false} + render = ให้ปุ่ม shadcn กลายเป็นลิงก์ */}
-              <Button nativeButton={false} render={<Link href={`/${lang}/work`} />} className="h-11 rounded-full px-6 text-sm">
-                {home.seeWork}
-              </Button>
-              <Button
-                nativeButton={false}
-                render={<Link href={`/${lang}/about`} />}
-                variant="outline"
-                className="h-11 rounded-full px-6 text-sm"
-              >
-                {home.moreAbout}
-              </Button>
+          <div className="mt-14 grid gap-14 md:mt-[70px] md:grid-cols-[1fr_360px] md:items-end">
+            <div>
+              <RevealText
+                as="h1"
+                text={site.name}
+                className="w-min text-[clamp(64px,9vw,118px)] leading-[0.85] tracking-[-0.04em]"
+              />
+              <FadeIn delay={0.3}>
+                <p className="mt-10 max-w-[470px] text-[19px] leading-[1.6] text-muted-foreground sm:text-[22px]">
+                  {profile.intro}
+                </p>
+                <div className="mt-10 flex gap-7 text-[15px] font-medium">
+                  <Link href={`/${lang}/work`} className="transition-colors hover:text-accent">
+                    {home.seeWork}
+                  </Link>
+                  <Link href={`/${lang}/about`} className="text-muted-foreground transition-colors hover:text-foreground">
+                    {home.moreAbout}
+                  </Link>
+                </div>
+              </FadeIn>
             </div>
-          </FadeIn>
 
-          <FadeIn delay={0.6} className="md:col-span-6 md:col-start-7">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-muted">
-              <Image
+            <FadeIn delay={0.5}>
+              <FramedImage
                 src={site.portrait}
                 alt={ui.portraitAlt}
-                fill
                 priority
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-cover"
+                sizes="(min-width: 768px) 360px, 100vw"
+                className="aspect-[4/5]"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent from-40% to-black/60" />
-              <div className="absolute inset-x-5 bottom-5 flex justify-between text-xs text-white/80">
+              <div className="mt-3 flex justify-between text-[13px] text-muted-foreground">
                 <span>
                   {site.name}, {profile.city}
                 </span>
                 <span>{site.year}</span>
               </div>
-            </div>
-          </FadeIn>
-        </div>
+            </FadeIn>
+          </div>
+        </Container>
       </section>
 
-      {/* ===== 2) Selected work ===== */}
-      <section className="mx-auto max-w-[1440px] px-4 pt-40 sm:px-8">
-        <SectionLabel>{home.workLabel}</SectionLabel>
-        <div className="mt-6 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <RevealText
-            text={home.workTitle}
-            locale={lang}
-            className="max-w-3xl text-4xl font-medium tracking-[-0.04em] sm:text-6xl"
-          />
-          <div className="max-w-sm space-y-4">
-            <p className="text-muted-foreground">{home.workIntro}</p>
-            <Link href={`/${lang}/work`} className="inline-block text-sm hover:text-accent">
+      {/* ===== 2) Selected work — แสดงเป็นรายการ (ไม่ใช่การ์ดใหญ่) ===== */}
+      <Section>
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
+          <div>
+            <Eyebrow>{home.workLabel}</Eyebrow>
+            <RevealText
+              text={home.workTitle}
+              locale={lang}
+              className="mt-4 max-w-[560px] text-4xl leading-[1.1] tracking-[-0.03em] sm:text-[48px]"
+            />
+          </div>
+          <div className="max-w-[300px] md:pt-7">
+            <p className="text-[15px] leading-relaxed text-muted-foreground">{home.workIntro}</p>
+            <Link href={`/${lang}/work`} className="mt-4 inline-block text-[15px] font-medium hover:text-accent">
               {home.allWorkLink}
             </Link>
           </div>
         </div>
 
-        <div className="mt-16 grid gap-x-6 gap-y-16 md:grid-cols-2">
-          {projects.map((project, i) => (
-            <FadeIn key={project.slug} delay={(i % 2) * 0.15}>
-              <ProjectCard project={project} locale={lang} coverAlt={ui.coverAlt} />
-            </FadeIn>
+        <ul className="mt-14">
+          {projects.map((project) => (
+            <li key={project.slug} className="border-t">
+              <Link
+                href={`/${lang}/work/${project.slug}`}
+                className="group flex items-center gap-5 py-5 sm:gap-8"
+              >
+                <span className="w-12 shrink-0 text-[13px] text-muted-foreground tabular-nums">{project.year}</span>
+                <span className="flex-1 text-[28px] tracking-[-0.02em] transition-colors group-hover:text-accent sm:text-[36px]">
+                  {project.title}
+                </span>
+                <span className="hidden text-[15px] text-muted-foreground md:block">{project.tags}</span>
+                <span className="relative hidden h-[74px] w-[112px] shrink-0 overflow-hidden rounded-sm sm:block">
+                  <Image
+                    src={project.cover}
+                    alt=""
+                    fill
+                    sizes="112px"
+                    className="object-cover grayscale transition-transform duration-500 group-hover:scale-110"
+                  />
+                </span>
+                <span aria-hidden className="pl-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  ↗
+                </span>
+              </Link>
+            </li>
           ))}
-        </div>
-      </section>
+        </ul>
+      </Section>
 
       {/* ===== 3) Clients ===== */}
-      <section className="mx-auto max-w-[1440px] px-4 pt-40 sm:px-8">
-        <SectionLabel>{home.clientsLabel}</SectionLabel>
-        <RevealText
-          text={home.clientsTitle}
-          locale={lang}
-          className="mt-6 max-w-3xl text-4xl font-medium tracking-[-0.04em] sm:text-6xl"
-        />
-        <div className="mt-16 grid grid-cols-2 border-t md:grid-cols-3">
+      <Section>
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+          <Eyebrow>{home.clientsLabel}</Eyebrow>
+          <h2 className="text-2xl tracking-[-0.02em] sm:text-[27px]">{home.clientsTitle}</h2>
+        </div>
+        <div className="mt-12 grid grid-cols-2 md:grid-cols-3">
           {clients.map((c) => (
-            <div key={c.name} className="group border-b py-8 pr-4 md:py-12">
-              <p className="text-2xl font-medium tracking-[-0.02em] transition-colors group-hover:text-accent sm:text-3xl">
-                {c.name}
-              </p>
-              <p className="mt-2 text-sm text-muted-foreground">
+            <div key={c.name} className="border-t py-8 text-center">
+              <p className="text-2xl tracking-[-0.02em]">{c.name}</p>
+              <p className="mt-1.5 text-[13px] text-muted-foreground">
                 {c.sector} · {c.year}
               </p>
             </div>
           ))}
         </div>
-      </section>
+      </Section>
 
-      {/* ===== 4) Testimonials ===== */}
-      <section className="mx-auto max-w-[1440px] px-4 pt-40 sm:px-8">
-        <SectionLabel>{home.kindWords}</SectionLabel>
-        <figure className="mt-10">
-          <RevealText
-            as="blockquote"
-            text={`“${testimonials[0].quote}”`}
-            locale={lang}
-            className="max-w-5xl text-3xl leading-[1.15] font-medium tracking-[-0.03em] sm:text-5xl"
-          />
-          <figcaption className="mt-8 text-sm">
-            {testimonials[0].name}
-            <span className="block text-muted-foreground">{testimonials[0].title}</span>
-          </figcaption>
-        </figure>
-
-        <Separator className="my-16" />
-
-        <FadeIn>
-          <figure className="ml-auto max-w-xl">
-            <blockquote className="text-xl leading-snug sm:text-2xl">“{testimonials[1].quote}”</blockquote>
-            <figcaption className="mt-6 text-sm">
-              {testimonials[1].name}
-              <span className="block text-muted-foreground">{testimonials[1].title}</span>
+      {/* ===== 4) Kind words ===== */}
+      <Section>
+        <Eyebrow>{home.kindWords}</Eyebrow>
+        <div className="mt-12 grid gap-14 md:grid-cols-[1fr_300px] md:gap-16">
+          <figure>
+            <RevealText
+              as="blockquote"
+              text={`“${testimonials[0].quote}”`}
+              locale={lang}
+              className="max-w-[640px] text-[28px] leading-[1.3] tracking-[-0.02em] sm:text-[36px]"
+            />
+            <figcaption className="mt-6 border-t pt-8 text-[15px]">
+              {testimonials[0].name}
+              <span className="mt-1 block text-[13px] text-muted-foreground">{testimonials[0].title}</span>
             </figcaption>
           </figure>
-        </FadeIn>
-      </section>
+          <FadeIn>
+            <figure className="md:pt-2">
+              <blockquote className="text-[19px] leading-[1.6] text-soft sm:text-[21px]">
+                “{testimonials[1].quote}”
+              </blockquote>
+              <figcaption className="mt-6 text-[15px]">
+                {testimonials[1].name}
+                <span className="mt-1 block text-[13px] text-muted-foreground">{testimonials[1].title}</span>
+              </figcaption>
+            </figure>
+          </FadeIn>
+        </div>
+      </Section>
 
       {/* ===== 5) Contact ===== */}
-      <section className="mx-auto max-w-[1440px] px-4 pt-40 sm:px-8">
-        <div className="rounded-3xl border bg-card p-8 sm:p-14">
-          <SectionLabel>{home.contactLabel}</SectionLabel>
-          <div className="mt-6 grid gap-10 md:grid-cols-2 md:items-end">
+      <Section>
+        <div className="grid gap-12 md:grid-cols-[1fr_300px] md:items-end">
+          <div>
+            <Eyebrow>{home.contactLabel}</Eyebrow>
+            <RevealText
+              text={home.contactTitle}
+              locale={lang}
+              className="mt-4 max-w-[600px] text-5xl leading-[0.95] tracking-[-0.04em] sm:text-[64px]"
+            />
+            <p className="mt-8 max-w-[440px] text-[15px] leading-relaxed text-muted-foreground">{home.contactText}</p>
+          </div>
+          <div className="space-y-6">
             <div>
-              <RevealText
-                text={home.contactTitle}
-                locale={lang}
-                className="text-4xl font-medium tracking-[-0.04em] sm:text-6xl"
-              />
-              <p className="mt-6 max-w-md text-muted-foreground">{home.contactText}</p>
+              <Eyebrow>{home.email}</Eyebrow>
+              <a href={`mailto:${site.email}`} className="mt-1.5 block text-[19px] hover:text-accent">
+                {site.email}
+              </a>
             </div>
-            <div className="space-y-6 md:justify-self-end">
-              <div>
-                <p className="text-xs text-muted-foreground">{home.email}</p>
-                <a href={`mailto:${site.email}`} className="text-lg hover:text-accent">
-                  {site.email}
-                </a>
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground">{home.availability}</p>
-                <p className="flex items-center gap-2 text-lg">
-                  <LiveDot /> {profile.availability}
-                </p>
-              </div>
-              <Button
-                nativeButton={false}
-                render={<Link href={`/${lang}/contact`} />}
-                className="h-11 rounded-full bg-accent px-6 text-sm text-accent-foreground hover:bg-accent/85"
-              >
-                {home.startConversation}
-              </Button>
+            <div>
+              <Eyebrow>{home.availability}</Eyebrow>
+              <p className="mt-1.5 text-[15px]">{profile.availability}</p>
             </div>
+            <Link
+              href={`/${lang}/contact`}
+              className="inline-flex h-11 items-center gap-3 rounded-full border px-5 text-[15px] transition-colors hover:bg-muted"
+            >
+              {home.startConversation.replace(" ↗", "")}
+              <span className="text-accent">↗</span>
+            </Link>
           </div>
         </div>
-      </section>
+      </Section>
     </>
   );
 }

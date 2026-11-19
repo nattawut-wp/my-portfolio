@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
+import { Container, Eyebrow, FramedImage, Section } from "@/components/layout";
 import { FadeIn, RevealText } from "@/components/motion";
-import { SectionLabel } from "@/components/section-label";
 import { site } from "@/data/site";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -12,133 +11,143 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">): 
   return { title: hasLocale(lang) ? getDictionary(lang).nav[2] : "About" };
 }
 
+// หัวข้อของแต่ละ section: ป้ายเล็กซ้าย + คำอธิบายสั้นขวา
+function SectionHead({ label, note }: { label: string; note: string }) {
+  return (
+    <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+      <Eyebrow>{label}</Eyebrow>
+      <p className="text-[13px] text-muted-foreground">{note}</p>
+    </div>
+  );
+}
+
 // หน้า About (URL: "/en/about" หรือ "/th/about")
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
 
-  const { about, profile, ui } = getDictionary(lang);
+  const { about, profile, ui, nav } = getDictionary(lang);
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 pt-28 sm:px-8 sm:pt-36">
+    <>
       {/* Intro */}
-      <section className="grid gap-12 md:grid-cols-12">
-        <div className="md:col-span-7">
-          <SectionLabel>
-            {profile.city}, {profile.country}
-          </SectionLabel>
-          <RevealText
-            as="h1"
-            text={about.headline}
-            locale={lang}
-            className="mt-6 text-5xl leading-[0.95] font-medium tracking-[-0.05em] sm:text-8xl"
-          />
-          <p className="mt-10 max-w-xl text-xl leading-snug sm:text-[22px]">{about.intro}</p>
+      <section className="pt-16 pb-20 sm:pt-[140px] sm:pb-24">
+        <Container>
+          <div className="flex justify-between gap-4">
+            <Eyebrow>{nav[2]}</Eyebrow>
+            <Eyebrow>
+              {profile.city}, {profile.country}
+            </Eyebrow>
+          </div>
 
-          <dl className="mt-12 grid grid-cols-3 gap-6 border-t pt-6">
-            {about.facts.map((f) => (
-              <div key={f.label}>
-                <dt className="text-xs text-muted-foreground">{f.label}</dt>
-                <dd className="mt-1 text-sm sm:text-base">{f.value}</dd>
+          <div className="mt-12 grid gap-14 md:grid-cols-[1fr_340px]">
+            <div>
+              <RevealText
+                as="h1"
+                text={about.headline}
+                locale={lang}
+                className="max-w-[680px] text-5xl leading-[0.95] tracking-[-0.04em] sm:text-[80px]"
+              />
+              <p className="mt-8 max-w-[500px] text-[19px] leading-[1.6] text-muted-foreground">{about.intro}</p>
+              <dl className="mt-10 grid max-w-[700px] grid-cols-3 gap-6">
+                {about.facts.map((f) => (
+                  <div key={f.label}>
+                    <dt className="text-[10px] font-medium tracking-[0.18em] text-muted-foreground uppercase">
+                      {f.label}
+                    </dt>
+                    <dd className="mt-1 text-[13px] sm:text-[15px]">{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <FadeIn delay={0.3}>
+              <FramedImage
+                src={site.portraitAbout}
+                alt={ui.portraitAlt}
+                priority
+                sizes="(min-width: 768px) 340px, 100vw"
+                className="aspect-[4/5]"
+              />
+              <div className="mt-3 flex justify-between text-[13px] text-muted-foreground">
+                <span>
+                  {site.name}, {site.year}
+                </span>
+                <span>{profile.city}</span>
               </div>
-            ))}
-          </dl>
-        </div>
-
-        <FadeIn delay={0.3} className="md:col-span-5">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-muted">
-            <Image
-              src={site.portraitAbout}
-              alt={ui.portraitAlt}
-              fill
-              priority
-              sizes="(min-width: 768px) 40vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="mt-3 flex justify-between text-xs text-muted-foreground">
-            <span>
-              {site.name}, {site.year}
-            </span>
-            <span>{profile.city}</span>
-          </div>
-        </FadeIn>
-      </section>
-
-      {/* The short version */}
-      <section className="mt-40 grid gap-8 md:grid-cols-12">
-        <SectionLabel className="md:col-span-4">{about.shortVersion}</SectionLabel>
-        <div className="space-y-6 text-xl leading-relaxed md:col-span-7 md:col-start-6">
-          {about.story.map((p, i) => (
-            <FadeIn key={i}>
-              <p className={i === 0 ? "" : "text-muted-foreground"}>{p}</p>
             </FadeIn>
-          ))}
-        </div>
+          </div>
+        </Container>
       </section>
 
-      {/* Quote */}
-      <section className="mt-40">
-        <RevealText
-          as="blockquote"
-          text={`“${about.quote}”`}
-          locale={lang}
-          className="max-w-5xl text-3xl leading-[1.1] font-medium tracking-[-0.03em] sm:text-6xl"
-        />
-        <p className="mt-6 text-sm text-muted-foreground">{about.quoteSource}</p>
-      </section>
+      {/* The short version + quote */}
+      <Section>
+        <Eyebrow>{about.shortVersion}</Eyebrow>
+        <div className="mt-10 grid gap-12 md:grid-cols-[1fr_340px] md:gap-16">
+          <div className="max-w-[790px] space-y-5 text-[17px] leading-[1.75] text-soft">
+            {about.story.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+          <FadeIn>
+            <figure className="md:pt-6">
+              <blockquote className="border-b pb-6 text-2xl leading-snug tracking-[-0.01em]">
+                “{about.quote}”
+              </blockquote>
+              <figcaption className="mt-5 text-[13px] text-muted-foreground">{about.quoteSource}</figcaption>
+            </figure>
+          </FadeIn>
+        </div>
+      </Section>
 
       {/* How I work */}
-      <section className="mt-40">
-        <SectionLabel>{about.howLabel}</SectionLabel>
-        <h2 className="mt-6 text-4xl font-medium tracking-[-0.04em] sm:text-5xl">{about.howTitle}</h2>
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {about.principles.map((p, i) => (
-            <FadeIn key={p.title} delay={i * 0.12}>
-              <div className="h-full rounded-2xl border bg-card p-8">
-                <span className="text-xs text-accent">0{i + 1}</span>
-                <h3 className="mt-10 text-2xl font-medium tracking-[-0.02em]">{p.title}</h3>
-                <p className="mt-4 text-muted-foreground">{p.text}</p>
-              </div>
-            </FadeIn>
-          ))}
-        </div>
-      </section>
-
-      {/* Experience */}
-      <section className="mt-40">
-        <SectionLabel>{about.experienceLabel}</SectionLabel>
-        <h2 className="mt-6 text-4xl font-medium tracking-[-0.04em] sm:text-5xl">{about.experienceTitle}</h2>
-        <ul className="mt-14 border-t">
-          {about.experience.map((job) => (
-            <li
-              key={job.period}
-              className="grid grid-cols-2 gap-4 border-b py-6 transition-colors hover:bg-card md:grid-cols-4 md:px-2"
-            >
-              <span className="text-sm text-muted-foreground tabular-nums">{job.period}</span>
-              <span className="text-lg font-medium">{job.company}</span>
-              <span className="text-muted-foreground">{job.role}</span>
-              <span className="text-muted-foreground md:text-right">{job.city}</span>
+      <Section>
+        <SectionHead label={about.howLabel} note={about.howTitle} />
+        <ul className="mt-10">
+          {about.principles.map((p) => (
+            <li key={p.title} className="grid gap-3 border-t py-6 md:grid-cols-[1fr_420px] md:items-center">
+              <h3 className="flex items-center gap-4 text-2xl tracking-[-0.02em] sm:text-[28px]">
+                <span className="size-1.5 shrink-0 rounded-full bg-accent" />
+                {p.title}
+              </h3>
+              <p className="text-[13px] leading-relaxed text-muted-foreground sm:text-[15px]">{p.text}</p>
             </li>
           ))}
         </ul>
-      </section>
+      </Section>
+
+      {/* Experience */}
+      <Section>
+        <SectionHead label={about.experienceLabel} note={about.experienceTitle} />
+        <ul className="mt-10">
+          {about.experience.map((job) => (
+            <li
+              key={job.period}
+              className="grid grid-cols-[110px_1fr] items-baseline gap-x-6 gap-y-1 border-t py-5 sm:grid-cols-[140px_1fr_220px_160px]"
+            >
+              <span className="text-[13px] text-muted-foreground tabular-nums">{job.period}</span>
+              <span className="text-[21px] tracking-[-0.01em]">{job.company}</span>
+              <span className="col-start-2 text-[13px] text-muted-foreground sm:col-start-auto">{job.role}</span>
+              <span className="hidden text-right text-[13px] text-muted-foreground sm:block">{job.city}</span>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       {/* Capabilities */}
-      <section className="mt-40">
-        <SectionLabel>{about.capabilitiesLabel}</SectionLabel>
-        <h2 className="mt-6 text-4xl font-medium tracking-[-0.04em] sm:text-5xl">{about.capabilitiesTitle}</h2>
-        <div className="mt-14 grid gap-x-12 gap-y-10 md:grid-cols-2">
+      <Section>
+        <SectionHead label={about.capabilitiesLabel} note={about.capabilitiesTitle} />
+        <div className="mt-10 grid gap-x-10 md:grid-cols-2">
           {about.capabilities.map((c) => (
-            <FadeIn key={c.title}>
-              <div className="border-t pt-6">
-                <h3 className="text-2xl font-medium tracking-[-0.02em]">{c.title}</h3>
-                <p className="mt-3 max-w-md text-muted-foreground">{c.text}</p>
-              </div>
-            </FadeIn>
+            <div key={c.title} className="border-t py-7">
+              <h3 className="text-[21px] tracking-[-0.01em]">{c.title}</h3>
+              <p className="mt-2 max-w-[520px] text-[13px] leading-relaxed text-muted-foreground sm:text-[15px]">
+                {c.text}
+              </p>
+            </div>
           ))}
         </div>
-      </section>
-    </div>
+      </Section>
+    </>
   );
 }

@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Container, Eyebrow, FramedImage, Section } from "@/components/layout";
 import { FadeIn, RevealText } from "@/components/motion";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { projectMedia } from "@/data/site";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary, getProject } from "@/i18n/dictionaries";
@@ -40,100 +38,111 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[s
   ];
 
   return (
-    <article className="mx-auto max-w-[1440px] px-4 pt-28 sm:px-8 sm:pt-36">
-      <Link href={`/${lang}/work`} className="text-sm text-muted-foreground hover:text-foreground">
-        ← {ui.allWork}
-      </Link>
-
-      <div className="mt-10 flex flex-wrap items-center gap-3">
-        <Badge variant="outline" className="rounded-full">
-          {ui.caseStudy}
-        </Badge>
-        <span className="text-sm text-muted-foreground">
-          {project.client} · {project.year}
-        </span>
-      </div>
-
-      <RevealText
-        as="h1"
-        text={project.title}
-        className="mt-6 text-[18vw] leading-[0.85] font-medium tracking-[-0.06em] lg:text-[200px]"
-      />
-      <div className="mt-8 grid gap-6 md:grid-cols-12">
-        <p className="text-2xl leading-snug font-medium tracking-[-0.02em] md:col-span-7 sm:text-3xl">
-          {project.summary}
-        </p>
-        <p className="text-sm text-muted-foreground md:col-span-4 md:col-start-9 md:text-right">{project.tags}</p>
-      </div>
-
-      <FadeIn className="mt-16">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-muted">
-          <Image
-            src={project.cover}
-            alt={`${project.title} ${ui.coverAlt}`}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-        </div>
-      </FadeIn>
-
-      {/* Overview */}
-      <section className="mt-24 grid gap-12 md:grid-cols-12">
-        <dl className="grid grid-cols-2 gap-6 md:col-span-4 md:grid-cols-1">
-          {overview.map((item) => (
-            <div key={item.label}>
-              <dt className="text-xs text-muted-foreground">{item.label}</dt>
-              <dd className="mt-1">{item.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="text-3xl leading-tight font-medium tracking-[-0.03em] md:col-span-8 sm:text-4xl">{project.lead}</p>
-      </section>
-
-      <Separator className="my-24" />
-
-      {/* เนื้อหาแต่ละหัวข้อ + รูปคั่นกลาง */}
-      <div className="space-y-24">
-        {project.sections.map((section, i) => (
-          <div key={section.heading} className="space-y-24">
-            <FadeIn>
-              <section className="grid gap-6 md:grid-cols-12">
-                <h2 className="text-2xl font-medium tracking-[-0.02em] md:col-span-4">{section.heading}</h2>
-                <div className="space-y-5 text-lg leading-relaxed text-muted-foreground md:col-span-7 md:col-start-6">
-                  {section.paragraphs.map((p) => (
-                    <p key={p.slice(0, 20)}>{p}</p>
-                  ))}
-                </div>
-              </section>
-            </FadeIn>
-
-            {project.images[i] && (
-              <FadeIn>
-                <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-muted">
-                  <Image
-                    src={project.images[i]}
-                    alt={`${project.title} ${ui.detailAlt}`}
-                    fill
-                    sizes="100vw"
-                    className="object-cover"
-                  />
-                </div>
-              </FadeIn>
-            )}
+    <>
+      <article className="pt-16 pb-24 sm:pt-[120px]">
+        <Container>
+          <div className="flex items-center justify-between gap-4">
+            <Link href={`/${lang}/work`} className="text-[13px] text-muted-foreground hover:text-foreground">
+              ← {ui.allWork}
+            </Link>
+            <Eyebrow>{ui.caseStudy}</Eyebrow>
           </div>
-        ))}
-      </div>
+
+          <p className="mt-8 flex items-center gap-3 text-[13px] text-muted-foreground">
+            {project.client}
+            <span className="size-1 rounded-full bg-accent" />
+            {project.year}
+          </p>
+          <RevealText
+            as="h1"
+            text={project.title}
+            className="mt-3 text-6xl leading-[0.95] tracking-[-0.04em] sm:text-[96px]"
+          />
+          <p className="mt-4 max-w-[760px] text-[19px] leading-snug text-soft sm:text-[22px]">{project.summary}</p>
+
+          <FadeIn className="mt-12">
+            <FramedImage
+              src={project.cover}
+              alt={`${project.title} ${ui.coverAlt}`}
+              priority
+              sizes="(min-width: 1240px) 1200px, 100vw"
+              className="aspect-[15/7]"
+            />
+            <div className="mt-3 flex justify-between gap-4 text-[12px] text-muted-foreground">
+              <span>{project.tags}</span>
+              <span>
+                {ui.projectImagery} — {project.year}
+              </span>
+            </div>
+          </FadeIn>
+
+          {/* Overview (ซ้าย) + เนื้อหา (ขวา) */}
+          <div className="mt-20 grid gap-12 md:grid-cols-[260px_1fr] md:gap-20">
+            <aside>
+              <Eyebrow className="mb-4">{ui.overview.title}</Eyebrow>
+              <dl>
+                {overview.map((item) => (
+                  <div key={item.label} className="border-t py-3">
+                    <dt className="text-[10px] font-medium tracking-[0.18em] text-muted-foreground uppercase">
+                      {item.label}
+                    </dt>
+                    <dd className="mt-1 text-[13px]">{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </aside>
+
+            <div className="max-w-[860px]">
+              <p className="text-2xl leading-snug tracking-[-0.01em] sm:text-[27px]">{project.lead}</p>
+              {project.sections.map((section) => (
+                <section key={section.heading} className="mt-12">
+                  <h2 className="text-[28px] tracking-[-0.02em] sm:text-[32px]">{section.heading}</h2>
+                  <div className="mt-4 space-y-5 text-[17px] leading-[1.75] text-muted-foreground">
+                    {section.paragraphs.map((p) => (
+                      <p key={p.slice(0, 24)}>{p}</p>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+          </div>
+
+          {/* รูปเพิ่มเติม 2 รูปคู่กัน */}
+          <div className="mt-20 grid gap-6 sm:grid-cols-2">
+            {project.images.map((src) => (
+              <FadeIn key={src}>
+                <FramedImage
+                  src={src}
+                  alt={`${project.title} ${ui.detailAlt}`}
+                  sizes="(min-width: 640px) 600px, 100vw"
+                  className="aspect-[16/10]"
+                />
+              </FadeIn>
+            ))}
+          </div>
+        </Container>
+      </article>
 
       {/* Next project */}
-      <Link href={`/${lang}/work/${next.slug}`} className="group mt-32 block border-t pt-10">
-        <p className="text-[11px] tracking-[0.18em] text-muted-foreground uppercase">{ui.nextProject}</p>
-        <p className="mt-4 flex items-center justify-between text-5xl font-medium tracking-[-0.04em] transition-colors group-hover:text-accent sm:text-8xl">
-          {next.title}
-          <span className="transition-transform group-hover:translate-x-2">→</span>
-        </p>
-      </Link>
-    </article>
+      <Section>
+        <Link href={`/${lang}/work/${next.slug}`} className="group flex items-center justify-between gap-8">
+          <div>
+            <Eyebrow>{ui.nextProject}</Eyebrow>
+            <p className="mt-3 text-5xl tracking-[-0.03em] transition-colors group-hover:text-accent">{next.title}</p>
+            <p className="mt-3 flex items-center gap-3 text-[13px] text-muted-foreground">
+              {next.tags}
+              <span className="text-accent">↗</span>
+            </p>
+          </div>
+          <FramedImage
+            src={next.cover}
+            alt=""
+            hover
+            sizes="300px"
+            className="hidden aspect-[16/10] w-[300px] shrink-0 sm:block"
+          />
+        </Link>
+      </Section>
+    </>
   );
 }

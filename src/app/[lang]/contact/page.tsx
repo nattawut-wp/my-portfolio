@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContactForm } from "@/components/contact-form";
+import { Container, Eyebrow } from "@/components/layout";
 import { FadeIn, RevealText } from "@/components/motion";
-import { LiveDot, SectionLabel } from "@/components/section-label";
 import { site } from "@/data/site";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -17,64 +17,82 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
 
-  const { contact, profile, home, ui } = getDictionary(lang);
+  const { contact, profile, home, ui, nav } = getDictionary(lang);
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 pt-28 sm:px-8 sm:pt-36">
-      <SectionLabel>{profile.availability}</SectionLabel>
-      <RevealText
-        as="h1"
-        text={contact.title}
-        locale={lang}
-        className="mt-6 max-w-5xl text-5xl leading-[0.95] font-medium tracking-[-0.05em] sm:text-8xl"
-      />
-      <div className="mt-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <p className="max-w-xl text-xl leading-snug">{contact.intro}</p>
-        <p className="flex items-center gap-2 text-sm text-muted-foreground">
-          <LiveDot /> {contact.replies}
-        </p>
-      </div>
+    <section className="pt-16 pb-24 sm:pt-[140px] sm:pb-32">
+      <Container>
+        <div className="flex justify-between gap-4">
+          <Eyebrow>{nav[3]}</Eyebrow>
+          <Eyebrow>{profile.availability}</Eyebrow>
+        </div>
 
-      <div className="mt-20 grid gap-12 lg:grid-cols-12">
-        <FadeIn className="lg:col-span-7">
-          <ContactForm t={contact.form} email={site.email} />
-        </FadeIn>
+        <RevealText
+          as="h1"
+          text={contact.title}
+          locale={lang}
+          className="mt-12 max-w-[820px] text-5xl leading-[0.95] tracking-[-0.04em] sm:text-[80px]"
+        />
+        <div className="mt-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <p className="max-w-[500px] text-[19px] leading-[1.6] text-muted-foreground">{contact.intro}</p>
+          <p className="text-[13px] text-muted-foreground">{contact.replies}</p>
+        </div>
 
-        <aside className="space-y-10 lg:col-span-4 lg:col-start-9">
-          <Info label={home.email}>
-            <a href={`mailto:${site.email}`} className="text-lg hover:text-accent">
-              {site.email}
-            </a>
-            <p className="text-sm text-muted-foreground">{contact.emailNote}</p>
-          </Info>
-          <Info label={contact.studio}>
-            <p className="text-lg">
-              {profile.city}, {profile.country}
-            </p>
-            <p className="text-sm text-muted-foreground">{site.coordinatesFull}</p>
-          </Info>
-          <Info label={home.availability}>
-            <p className="text-lg">{profile.availability}</p>
-            <p className="text-sm text-muted-foreground">{contact.availabilityNote}</p>
-          </Info>
-          <Info label={ui.elsewhere}>
-            {site.socials.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="block text-lg hover:text-accent">
-                {s.label} ↗
+        <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_320px] lg:gap-16">
+          <FadeIn>
+            <ContactForm t={contact.form} email={site.email} />
+          </FadeIn>
+
+          <aside className="space-y-8 pt-2">
+            <Info label={home.email}>
+              <a href={`mailto:${site.email}`} className="text-[17px] hover:text-accent">
+                {site.email}
               </a>
-            ))}
-          </Info>
-        </aside>
-      </div>
-    </div>
+              <Note>{contact.emailNote}</Note>
+            </Info>
+            <Info label={contact.studio}>
+              <p className="text-[17px]">
+                {profile.city}, {profile.country}
+              </p>
+              <Note>{site.coordinatesFull}</Note>
+            </Info>
+            <Info label={home.availability}>
+              <p className="text-[17px]">{profile.availability}</p>
+              <Note>{contact.availabilityNote}</Note>
+            </Info>
+            <Info label={ui.elsewhere}>
+              {site.socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block text-[15px] leading-7 text-muted-foreground hover:text-foreground"
+                >
+                  {s.label} ↗
+                </a>
+              ))}
+            </Info>
+            <div className="border-t pt-8">
+              <p className="text-[19px] leading-snug text-soft">{contact.noteTitle}</p>
+              <Note>{contact.noteText}</Note>
+            </div>
+          </aside>
+        </div>
+      </Container>
+    </section>
   );
 }
 
 function Info({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="space-y-1 border-t pt-5">
-      <p className="mb-3 text-xs text-muted-foreground">{label}</p>
+    <div>
+      <Eyebrow className="mb-2 text-[10px]">{label}</Eyebrow>
       {children}
     </div>
   );
+}
+
+function Note({ children }: { children: React.ReactNode }) {
+  return <p className="mt-1 text-[13px] text-muted-foreground">{children}</p>;
 }

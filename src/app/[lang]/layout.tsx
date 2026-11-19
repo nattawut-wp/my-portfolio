@@ -39,11 +39,12 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   return (
     // suppressHydrationWarning: next-themes จะเติม class="dark" ที่ <html> ก่อน React โหลด (ป้องกันจอกะพริบ)
     <html lang={lang} className={`${inter.variable} ${notoThai.variable}`} suppressHydrationWarning>
-      <body className="min-h-screen">
+      {/* flex + flex-1 ที่ main = ถ้าเนื้อหาสั้น footer จะยังอยู่ล่างสุดของจอ */}
+      <body className="flex min-h-screen flex-col">
         <ThemeProvider>
           <SiteHeader locale={lang} nav={nav} ui={dict.ui} email={site.email} />
-          <main>{children}</main>
-          <SiteFooter locale={lang} nav={nav} dict={dict} />
+          <main className="flex-1">{children}</main>
+          <SiteFooter nav={nav} dict={dict} />
         </ThemeProvider>
       </body>
     </html>
