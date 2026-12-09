@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# My Portfolio
 
-## Getting Started
+เว็บ portfolio เขียนด้วย **Next.js + Tailwind CSS + shadcn/ui** (ดีไซน์อิงจาก Framer template "Orvianport")
 
-First, run the development server:
+- 2 ภาษา: อังกฤษ (ค่าเริ่มต้น, `/en/...`) และไทย (`/th/...`) — ปุ่ม EN/TH มุมขวาบน
+- 2 ธีม: มืด (ค่าเริ่มต้น) และสว่าง — ปุ่มไอคอนพระอาทิตย์/พระจันทร์มุมขวาบน
+
+## รันบนเครื่องตัวเอง
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install      # ติดตั้ง package (ทำครั้งแรกครั้งเดียว)
+npm run dev      # เปิดเว็บที่ http://localhost:3000 — แก้ไฟล์แล้วหน้าเว็บอัปเดตเอง
+npm test         # รันเทสต์ทั้งหมด (npm run test:watch = รันใหม่ทุกครั้งที่แก้ไฟล์)
+npm run build    # ลอง build แบบเดียวกับที่ Vercel ทำ
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## แก้เป็นข้อมูลของตัวเอง
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| อยากแก้อะไร | ไฟล์ |
+|---|---|
+| ชื่อ, อีเมล, ลิงก์โซเชียล, รูปของแต่ละโปรเจกต์ | `src/data/site.ts` |
+| ข้อความภาษาอังกฤษทั้งหมด | `src/i18n/dictionaries/en.ts` |
+| ข้อความภาษาไทยทั้งหมด | `src/i18n/dictionaries/th.ts` |
+| รูปภาพ (ใส่รูปใหม่ชื่อเดิมทับได้เลย) | `public/images/` |
+| สีโหมดสว่าง / มืด | `src/app/globals.css` (`:root` = สว่าง, `.dark` = มืด) |
+| ไอคอนบนแท็บ browser | `src/app/icon.svg` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+> แก้ `en.ts` แล้วลืมแก้ `th.ts`? ไม่ต้องกลัว — TypeScript จะขีดเส้นแดง และ `npm test` จะบอกว่าขาด key ไหน
 
-## Learn More
+## โครงสร้างโฟลเดอร์
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├─ proxy.ts                 ← เข้า "/" แล้วพาไป "/en" (หรือภาษาที่เคยเลือกไว้)
+├─ app/
+│  ├─ globals.css           ← สี + ฟอนต์ + animation
+│  └─ [lang]/               ← [lang] = "en" หรือ "th" จาก URL
+│     ├─ layout.tsx         ← โครงที่ทุกหน้าใช้ร่วมกัน (header + footer + ธีม)
+│     ├─ page.tsx           ← หน้าแรก   /en
+│     ├─ work/page.tsx      ← /en/work
+│     ├─ work/[slug]/       ← /en/work/photo-ecommerce ... (หน้าเดียวใช้ได้ทุกโปรเจกต์)
+│     ├─ about/page.tsx     ← /en/about
+│     └─ contact/page.tsx   ← /en/contact
+├─ i18n/
+│  ├─ config.ts             ← รายชื่อภาษา + ฟังก์ชันเปลี่ยนภาษาใน URL
+│  ├─ dictionaries.ts       ← ดึงข้อความตามภาษา
+│  └─ dictionaries/en.ts, th.ts
+├─ components/              ← ชิ้นส่วนที่ใช้ซ้ำ (header, footer, toggle, การ์ด, ฟอร์ม)
+│  └─ ui/                   ← component จาก shadcn/ui
+├─ lib/segment.ts           ← แบ่งข้อความไทยเป็นตัวอักษรสำหรับ animation
+└─ data/site.ts             ← ข้อมูลที่ไม่เปลี่ยนตามภาษา
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+ไฟล์ `*.test.ts(x)` ที่อยู่ข้าง ๆ คือเทสต์ของไฟล์นั้น
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Git & Deploy
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+ใช้ git flow (`main` = production, `develop` = staging, `feature/*` = งานที่กำลังทำ)
+วิธี deploy ทั้ง 3 environment (local / staging / production บน Vercel) อยู่ใน **[DEPLOYMENT.md](./DEPLOYMENT.md)**

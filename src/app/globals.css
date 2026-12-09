@@ -1,26 +1,171 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
+/*
+  @theme inline = บอก Tailwind ว่ามีสีชื่ออะไรบ้าง
+  เช่น --color-accent จะทำให้ใช้ class "text-accent", "bg-accent" ได้
+*/
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Inter สำหรับภาษาอังกฤษ → ถ้าเจอตัวอักษรไทยจะใช้ Noto Sans Thai แทน */
+  --font-sans: var(--font-inter), var(--font-thai), sans-serif;
+  --font-heading: var(--font-inter), var(--font-thai), sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-subtle: var(--subtle);
+  --color-soft: var(--soft);
+  --color-live: var(--live);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ===== สีของเว็บ — อยากเปลี่ยนโทน แก้ตรงนี้ ===== */
+
+/* โหมดสว่าง (light) */
+:root {
+  --background: #f4f1ea; /* พื้นหลังสีครีม */
+  --foreground: #0a0a0b; /* ตัวหนังสือดำ */
+  --card: #ebe7de;
+  --card-foreground: #0a0a0b;
+  --popover: #f4f1ea;
+  --popover-foreground: #0a0a0b;
+  --primary: #0a0a0b;
+  --primary-foreground: #f4f1ea;
+  --secondary: #e4dfd4;
+  --secondary-foreground: #0a0a0b;
+  --muted: #e4dfd4;
+  --muted-foreground: #5a5955;
+  --subtle: #8b887f;
+  --soft: #3a3a3e; /* ตัวหนังสือรอง (เข้มกว่า muted) */
+  --accent: #ff5a2b;
+  --accent-foreground: #0a0a0b;
+  --live: #2f9e55;
+  --destructive: #d9431a;
+  --border: #d6d0c4;
+  --input: #c9c4ba;
+  --ring: #ff5a2b;
+  --radius: 0.75rem;
+}
+
+/* โหมดมืด (dark) — สีจากดีไซน์ Framer ต้นฉบับ, เป็นค่าเริ่มต้นของเว็บ */
+.dark {
+  --background: #0a0a0b; /* พื้นหลังดำ */
+  --foreground: #f4f1ea; /* ตัวหนังสือสีครีม */
+  --card: #101012;
+  --card-foreground: #f4f1ea;
+  --popover: #101012;
+  --popover-foreground: #f4f1ea;
+  --primary: #f4f1ea;
+  --primary-foreground: #0a0a0b;
+  --secondary: #1b1c1f;
+  --secondary-foreground: #f4f1ea;
+  --muted: #18181b;
+  --muted-foreground: #8b887f; /* ตัวหนังสือสีจาง */
+  --subtle: #5a5955;
+  --soft: #c9c4ba; /* ตัวหนังสือรอง สีครีมเทา (ใช้กับคำพูด/ย่อหน้า) */
+  --accent: #ff5a2b; /* สีส้ม จุดเด่น */
+  --accent-foreground: #0a0a0b;
+  --live: #7bd88f; /* จุดเขียว "ว่างรับงาน" */
+  --destructive: #ff5a2b;
+  --border: #27272b;
+  --input: #27272b;
+  --ring: #ff5a2b;
+}
+
+/* ภาษาไทยมีสระบน-ล่าง: ถ้าบีบตัวอักษร/บรรทัดแน่นแบบภาษาอังกฤษ สระจะชนกัน */
+:lang(th) [class*="tracking-[-"] {
+  letter-spacing: -0.01em;
+}
+:lang(th) [class*="leading-[0."] {
+  line-height: 1.2;
+}
+:lang(th) [class*="tracking-[0.18em]"] {
+  letter-spacing: 0.04em; /* ป้ายตัวเล็กแบบ "SELECTED WORK" — ภาษาไทยห่างมากจะดูเหมือนตัวอักษรแยกกัน */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ===== Animation: ตัวอักษรค่อย ๆ ลอยขึ้นทีละตัว (ใช้ใน <RevealText>) ===== */
+@keyframes letter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.letter {
+  display: inline-block;
+  opacity: 0;
+}
+
+.is-visible .letter {
+  animation: letter-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+/* ===== Animation: บล็อกค่อย ๆ โผล่ขึ้นมาตอน scroll ถึง (ใช้ใน <FadeIn>) ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.fade-in.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* คนที่ตั้งค่าเครื่องว่า "ลดการเคลื่อนไหว" จะไม่เห็น animation */
+@media (prefers-reduced-motion: reduce) {
+  .letter,
+  .fade-in {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
 }
