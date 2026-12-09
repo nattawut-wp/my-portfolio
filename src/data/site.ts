@@ -15,8 +15,8 @@ export const site = {
   ],
   // path ของแต่ละหน้า (ภาษาจะถูกเติมข้างหน้าให้อัตโนมัติ เช่น /th/work)
   routes: ["/", "/work", "/about", "/contact"] as const,
-  portrait: "/images/portrait.jpg",
-  portraitAbout: "/images/portrait-about.jpg",
+  portrait: "/images/nattawut-portrait.jpg",
+  portraitAbout: "/images/nattawut-portrait-about.jpg",
 };
 
 // รูปและข้อมูลของแต่ละโปรเจกต์ — ลำดับในนี้ = ลำดับที่แสดงบนเว็บ
