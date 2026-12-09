@@ -178,8 +178,8 @@ const en = {
       client: "Personal project",
       role: "Full-stack developer",
       tags: "Next.js · Express · MongoDB · Stripe",
-      summary: "A full-stack store for selling photos, with Stripe checkout and Cloudinary media.",
-      lead: "A complete e-commerce project built end to end: catalogue, checkout, payments and image delivery.",
+      summary: "PhotoShop — a full-stack store for fine-art photo prints, with Stripe checkout and Cloudinary media.",
+      lead: "A complete e-commerce project built end to end: a 30-photo collection, size and finish options, payments, orders and an admin area.",
       sections: [
         {
           heading: "The stack",
@@ -191,6 +191,13 @@ const en = {
           heading: "Payments and images",
           paragraphs: [
             "Stripe handles checkout and payments. Cloudinary handles image upload, storage and delivery.",
+          ],
+        },
+        {
+          heading: "What shoppers and admins can do",
+          paragraphs: [
+            "Shoppers browse the collection, filter by category (landscape, urban, nature, portrait, wildlife, abstract), see bestsellers and new arrivals, and choose a size and finish such as print, canvas or framed before checking out.",
+            "After paying they can follow their order status from the Orders page. Admins get a dashboard to add products and manage orders.",
           ],
         },
         {

@@ -22,13 +22,12 @@ export const site = {
 // รูปและข้อมูลของแต่ละโปรเจกต์ — ลำดับในนี้ = ลำดับที่แสดงบนเว็บ
 // ข้อความของโปรเจกต์ (ชื่อ, คำอธิบาย) อยู่ใน dictionary ใต้ key เดียวกับ slug
 // url = ลิงก์เว็บจริงของโปรเจกต์ (null = ไม่มี)
-// TODO: photo-ecommerce ยังใช้รูปตัวอย่างจาก template
 export const projectMedia = [
   {
     slug: "photo-ecommerce",
     year: "2026",
-    cover: "/images/halden-cover.jpg",
-    images: ["/images/halden-1.jpg", "/images/halden-2.jpg"],
+    cover: "/images/photoshop-cover.jpg",
+    images: ["/images/photoshop-collection.jpg", "/images/photoshop-product.jpg"],
     url: null,
   },
   {
