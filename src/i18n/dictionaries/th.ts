@@ -27,6 +27,7 @@ const th: Dictionary = {
     allWork: "ผลงานทั้งหมด",
     caseStudy: "Case study",
     overview: { title: "ภาพรวม", client: "ที่มา", year: "ปี", role: "บทบาท", disciplines: "เทคโนโลยี" },
+    visitSite: "ดูเว็บจริง ↗",
     projectImagery: "ภาพประกอบโปรเจกต์",
     sayHello: "ทักทายกันได้",
     builtWith: "สร้างด้วย Next.js",
@@ -233,8 +234,8 @@ const th: Dictionary = {
       client: "Generation Thailand",
       role: "Junior software developer",
       tags: "MERN · Tailwind CSS · Agile",
-      summary: "ร้านขายยาออนไลน์ที่ใช้งานได้จริง สร้างเป็นทีมด้วย MERN stack",
-      lead: "โปรเจกต์หลักของ bootcamp Generation Thailand เว็บ e-commerce ร้านขายยาที่ใช้งานได้จริง สร้างร่วมกับทีม",
+      summary: "GenAID Pharmacy ร้านขายยาออนไลน์ที่สร้างเป็นทีมด้วย MERN stack",
+      lead: "โปรเจกต์หลักของ bootcamp Generation Thailand: GenAID ร้านขายยาออนไลน์ที่ให้คำปรึกษาด้านสุขภาพและส่งยาถึงที่",
       sections: [
         {
           heading: "ทำงานเป็นทีม",
@@ -246,6 +247,12 @@ const th: Dictionary = {
           heading: "Full-stack ด้วย MERN",
           paragraphs: [
             "แอปใช้ MongoDB, Express.js, React และ Node.js ผมรับผิดชอบการเชื่อมหน้าบ้านกับหลังบ้าน ให้ข้อมูลไหลได้อย่างมีประสิทธิภาพและระบบทำงานได้ดี",
+          ],
+        },
+        {
+          heading: "ผู้ซื้อทำอะไรได้บ้าง",
+          paragraphs: [
+            "ผู้ซื้อค้นหาได้ทั้งจากชื่อสินค้า ประเภทสินค้า และอาการ เลือกดูยาตามหมวดหมู่ ดูสินค้าขายดีและสินค้าลดราคา หยิบสินค้าใส่รถเข็น และจัดการบัญชีของตัวเองได้",
           ],
         },
         {

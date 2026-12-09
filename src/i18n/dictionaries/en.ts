@@ -27,6 +27,7 @@ const en = {
     allWork: "All work",
     caseStudy: "Case study",
     overview: { title: "Overview", client: "Context", year: "Year", role: "Role", disciplines: "Stack" },
+    visitSite: "Visit live site ↗",
     projectImagery: "Project imagery",
     sayHello: "Say hello",
     builtWith: "Built with Next.js",
@@ -234,8 +235,8 @@ const en = {
       client: "Generation Thailand",
       role: "Junior software developer",
       tags: "MERN · Tailwind CSS · Agile",
-      summary: "A fully functional pharmacy store built by a team on the MERN stack.",
-      lead: "The core project of the Generation Thailand bootcamp: a working pharmacy e-commerce app, built as a team.",
+      summary: "GenAID Pharmacy — an online pharmacy built by a team on the MERN stack.",
+      lead: "The core project of the Generation Thailand bootcamp: GenAID, a working pharmacy store with health advice and delivery to your door.",
       sections: [
         {
           heading: "Working as a team",
@@ -247,6 +248,12 @@ const en = {
           heading: "Full-stack MERN",
           paragraphs: [
             "The app uses MongoDB, Express.js, React and Node.js. I worked on integrating the frontend with the backend so data flows efficiently and the app performs well.",
+          ],
+        },
+        {
+          heading: "What shoppers can do",
+          paragraphs: [
+            "Shoppers can search by product, category or symptom, browse medicines by category, see bestsellers and discounted items, add products to a cart and manage their account.",
           ],
         },
         {

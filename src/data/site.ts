@@ -21,25 +21,29 @@ export const site = {
 
 // รูปและข้อมูลของแต่ละโปรเจกต์ — ลำดับในนี้ = ลำดับที่แสดงบนเว็บ
 // ข้อความของโปรเจกต์ (ชื่อ, คำอธิบาย) อยู่ใน dictionary ใต้ key เดียวกับ slug
-// TODO: รูปยังเป็นรูปตัวอย่างจาก template — เปลี่ยนเป็น screenshot จริงของแต่ละโปรเจกต์
+// url = ลิงก์เว็บจริงของโปรเจกต์ (null = ไม่มี)
+// TODO: workflow-automation กับ photo-ecommerce ยังใช้รูปตัวอย่างจาก template
 export const projectMedia = [
   {
     slug: "workflow-automation",
     year: "2026",
     cover: "/images/formwork-cover.jpg",
     images: ["/images/formwork-1.jpg", "/images/formwork-2.jpg"],
+    url: null, // ยังไม่มีเว็บให้ดู
   },
   {
     slug: "photo-ecommerce",
     year: "2026",
     cover: "/images/halden-cover.jpg",
     images: ["/images/halden-1.jpg", "/images/halden-2.jpg"],
+    url: null,
   },
   {
     slug: "pharmacy-ecommerce",
     year: "2024",
-    cover: "/images/lumen-cover.jpg",
-    images: ["/images/lumen-1.jpg", "/images/lumen-2.jpg"],
+    cover: "/images/genaid-cover.jpg",
+    images: ["/images/genaid-categories.jpg", "/images/genaid-products.jpg"],
+    url: "https://gen-aidv-1-deploy-q37l.vercel.app/",
   },
 ] as const;
 
