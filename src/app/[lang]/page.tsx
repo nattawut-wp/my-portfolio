@@ -55,7 +55,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <FadeIn delay={0.5}>
               <FramedImage
                 src={site.portrait}
-                color
                 alt={ui.portraitAlt}
                 priority
                 sizes="(min-width: 768px) 360px, 100vw"
@@ -109,7 +108,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                     alt=""
                     fill
                     sizes="112px"
-                    className="object-cover grayscale transition-transform duration-500 group-hover:scale-110"
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                 </span>
                 <span aria-hidden className="pl-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
