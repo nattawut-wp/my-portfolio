@@ -45,7 +45,7 @@ export function LiveDot() {
   );
 }
 
-/** รูปขาวดำ + ขีดมุมซ้ายบน/ขวาล่าง (ลายเซ็นของดีไซน์นี้) */
+/** รูป + ขีดมุมซ้ายบน/ขวาล่าง (ลายเซ็นของดีไซน์นี้) */
 export function FramedImage({
   src,
   alt,
@@ -70,7 +70,7 @@ export function FramedImage({
         priority={priority}
         sizes={sizes}
         className={cn(
-          "object-cover grayscale",
+          "object-cover",
           hover && "transition-transform duration-700 ease-out group-hover:scale-[1.03]",
         )}
       />

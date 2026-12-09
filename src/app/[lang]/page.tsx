@@ -12,7 +12,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
 
-  const { profile, home, ui, clients, testimonials } = getDictionary(lang);
+  const { profile, home, ui, stack, testimonials } = getDictionary(lang);
   const projects = getProjects(lang);
 
   return (
@@ -108,7 +108,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                     alt=""
                     fill
                     sizes="112px"
-                    className="object-cover grayscale transition-transform duration-500 group-hover:scale-110"
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                 </span>
                 <span aria-hidden className="pl-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
@@ -120,53 +120,53 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </ul>
       </Section>
 
-      {/* ===== 3) Clients ===== */}
+      {/* ===== 3) Tech stack ===== */}
       <Section>
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
-          <Eyebrow>{home.clientsLabel}</Eyebrow>
-          <h2 className="text-2xl tracking-[-0.02em] sm:text-[27px]">{home.clientsTitle}</h2>
+          <Eyebrow>{home.stackLabel}</Eyebrow>
+          <h2 className="text-2xl tracking-[-0.02em] sm:text-[27px]">{home.stackTitle}</h2>
         </div>
         <div className="mt-12 grid grid-cols-2 md:grid-cols-3">
-          {clients.map((c) => (
-            <div key={c.name} className="border-t py-8 text-center">
-              <p className="text-2xl tracking-[-0.02em]">{c.name}</p>
-              <p className="mt-1.5 text-[13px] text-muted-foreground">
-                {c.sector} · {c.year}
-              </p>
+          {stack.map((tech) => (
+            <div key={tech.name} className="border-t py-8 text-center">
+              <p className="text-2xl tracking-[-0.02em]">{tech.name}</p>
+              <p className="mt-1.5 text-[13px] text-muted-foreground">{tech.group}</p>
             </div>
           ))}
         </div>
       </Section>
 
-      {/* ===== 4) Kind words ===== */}
-      <Section>
-        <Eyebrow>{home.kindWords}</Eyebrow>
-        <div className="mt-12 grid gap-14 md:grid-cols-[1fr_300px] md:gap-16">
-          <figure>
-            <RevealText
-              as="blockquote"
-              text={`“${testimonials[0].quote}”`}
-              locale={lang}
-              className="max-w-[640px] text-[28px] leading-[1.3] tracking-[-0.02em] sm:text-[36px]"
-            />
-            <figcaption className="mt-6 border-t pt-8 text-[15px]">
-              {testimonials[0].name}
-              <span className="mt-1 block text-[13px] text-muted-foreground">{testimonials[0].title}</span>
-            </figcaption>
-          </figure>
-          <FadeIn>
-            <figure className="md:pt-2">
-              <blockquote className="text-[19px] leading-[1.6] text-soft sm:text-[21px]">
-                “{testimonials[1].quote}”
-              </blockquote>
-              <figcaption className="mt-6 text-[15px]">
-                {testimonials[1].name}
-                <span className="mt-1 block text-[13px] text-muted-foreground">{testimonials[1].title}</span>
+      {/* ===== 4) Kind words — แสดงเมื่อมีคำรับรองอย่างน้อย 2 อัน ===== */}
+      {testimonials.length >= 2 && (
+        <Section>
+          <Eyebrow>{home.kindWords}</Eyebrow>
+          <div className="mt-12 grid gap-14 md:grid-cols-[1fr_300px] md:gap-16">
+            <figure>
+              <RevealText
+                as="blockquote"
+                text={`“${testimonials[0].quote}”`}
+                locale={lang}
+                className="max-w-[640px] text-[28px] leading-[1.3] tracking-[-0.02em] sm:text-[36px]"
+              />
+              <figcaption className="mt-6 border-t pt-8 text-[15px]">
+                {testimonials[0].name}
+                <span className="mt-1 block text-[13px] text-muted-foreground">{testimonials[0].title}</span>
               </figcaption>
             </figure>
-          </FadeIn>
-        </div>
-      </Section>
+            <FadeIn>
+              <figure className="md:pt-2">
+                <blockquote className="text-[19px] leading-[1.6] text-soft sm:text-[21px]">
+                  “{testimonials[1].quote}”
+                </blockquote>
+                <figcaption className="mt-6 text-[15px]">
+                  {testimonials[1].name}
+                  <span className="mt-1 block text-[13px] text-muted-foreground">{testimonials[1].title}</span>
+                </figcaption>
+              </figure>
+            </FadeIn>
+          </div>
+        </Section>
+      )}
 
       {/* ===== 5) Contact ===== */}
       <Section>

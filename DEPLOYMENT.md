@@ -64,7 +64,7 @@ git push origin develop        # Vercel สร้าง Preview deployment ใ�
 - `/` redirect ไป `/en`
 - สลับ EN/TH ได้ทุกหน้า และกด "/" อีกครั้งจะจำภาษาที่เลือกไว้
 - ปุ่ม theme สลับมืด/สว่าง และ refresh แล้วยังจำค่าเดิม
-- หน้า `/en/work/vessel`, `/th/work/formwork` เปิดได้ รูปขึ้นครบ
+- หน้า `/en/work/photo-ecommerce`, `/th/work/pharmacy-ecommerce` เปิดได้ รูปขึ้นครบ
 
 ## 3) Production (Vercel Production จาก `main`)
 

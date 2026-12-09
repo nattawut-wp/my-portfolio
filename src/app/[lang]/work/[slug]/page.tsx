@@ -7,10 +7,10 @@ import { projectMedia } from "@/data/site";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary, getProject } from "@/i18n/dictionaries";
 
-// [slug] ในชื่อโฟลเดอร์ = ส่วนของ URL ที่เปลี่ยนได้ เช่น /en/work/vessel, /th/work/lumen
+// [slug] ในชื่อโฟลเดอร์ = ส่วนของ URL ที่เปลี่ยนได้ เช่น /en/work/photo-ecommerce, /th/work/pharmacy-ecommerce
 // หน้านี้ "หน้าเดียว" ใช้แสดงได้ทุกโปรเจกต์ ทุกภาษา
 
-// บอก Next.js ล่วงหน้าว่ามีหน้าไหนบ้าง (2 ภาษา × 4 โปรเจกต์) → สร้างเป็น HTML ตอน build
+// บอก Next.js ล่วงหน้าว่ามีหน้าไหนบ้าง (2 ภาษา × จำนวนโปรเจกต์) → สร้างเป็น HTML ตอน build
 export function generateStaticParams() {
   return locales.flatMap((lang) => projectMedia.map((p) => ({ lang, slug: p.slug })));
 }
@@ -59,6 +59,17 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[s
             className="mt-3 text-6xl leading-[0.95] tracking-[-0.04em] sm:text-[96px]"
           />
           <p className="mt-4 max-w-[760px] text-[19px] leading-snug text-soft sm:text-[22px]">{project.summary}</p>
+          {/* ลิงก์เว็บจริง — แสดงเฉพาะโปรเจกต์ที่มี url */}
+          {project.url && (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-6 inline-flex h-11 items-center rounded-full border px-5 text-[15px] transition-colors hover:bg-muted"
+            >
+              {ui.visitSite}
+            </a>
+          )}
 
           <FadeIn className="mt-12">
             <FramedImage

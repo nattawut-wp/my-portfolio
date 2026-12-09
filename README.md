@@ -38,7 +38,7 @@ src/
 │     ├─ layout.tsx         ← โครงที่ทุกหน้าใช้ร่วมกัน (header + footer + ธีม)
 │     ├─ page.tsx           ← หน้าแรก   /en
 │     ├─ work/page.tsx      ← /en/work
-│     ├─ work/[slug]/       ← /en/work/vessel ... (หน้าเดียวใช้ได้ทุกโปรเจกต์)
+│     ├─ work/[slug]/       ← /en/work/photo-ecommerce ... (หน้าเดียวใช้ได้ทุกโปรเจกต์)
 │     ├─ about/page.tsx     ← /en/about
 │     └─ contact/page.tsx   ← /en/contact
 ├─ i18n/
