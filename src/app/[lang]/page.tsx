@@ -55,6 +55,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <FadeIn delay={0.5}>
               <FramedImage
                 src={site.portrait}
+                color
                 alt={ui.portraitAlt}
                 priority
                 sizes="(min-width: 768px) 360px, 100vw"

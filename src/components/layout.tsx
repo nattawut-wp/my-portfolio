@@ -45,7 +45,7 @@ export function LiveDot() {
   );
 }
 
-/** รูปขาวดำ + ขีดมุมซ้ายบน/ขวาล่าง (ลายเซ็นของดีไซน์นี้) */
+/** รูปขาวดำ (หรือสี ถ้าใส่ color) + ขีดมุมซ้ายบน/ขวาล่าง (ลายเซ็นของดีไซน์นี้) */
 export function FramedImage({
   src,
   alt,
@@ -53,6 +53,7 @@ export function FramedImage({
   sizes,
   priority = false,
   hover = false,
+  color = false,
 }: {
   src: string;
   alt: string;
@@ -60,6 +61,7 @@ export function FramedImage({
   sizes: string;
   priority?: boolean;
   hover?: boolean; // ซูมเล็กน้อยเมื่อเอาเมาส์ชี้ (ใช้คู่กับ class "group" ของตัวแม่)
+  color?: boolean; // true = แสดงสีจริง, ไม่ใส่ = ขาวดำตามดีไซน์
 }) {
   return (
     <div className={cn("relative overflow-hidden bg-muted", className)}>
@@ -70,7 +72,8 @@ export function FramedImage({
         priority={priority}
         sizes={sizes}
         className={cn(
-          "object-cover grayscale",
+          "object-cover",
+          !color && "grayscale",
           hover && "transition-transform duration-700 ease-out group-hover:scale-[1.03]",
         )}
       />
