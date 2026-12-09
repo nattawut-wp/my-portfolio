@@ -44,7 +44,7 @@ const en = {
     moreAbout: "More about me",
     workLabel: "Selected work",
     workTitle: "A few things I’ve built lately.",
-    workIntro: "Client work, a personal project and a team project — each one taught me something about shipping software people rely on.",
+    workIntro: "A personal project and a team project — each one taught me something about shipping software people rely on.",
     allWorkLink: "All work ↗",
     stackLabel: "Tech stack",
     stackTitle: "The tools I reach for every day.",
@@ -58,10 +58,10 @@ const en = {
     startConversation: "Start a conversation ↗",
   },
   work: {
-    label: "Three projects",
+    label: "Two projects",
     title: "Selected work, in full.",
     intro:
-      "Workflow automation, e-commerce and a team-built pharmacy store. Each one started with a requirement and ended with something tested and handed over.",
+      "A photo store and a team-built pharmacy store. Each one started with a requirement and ended with something tested and shipped.",
     open: "Open to new roles ↗",
     archive: "More code",
     archiveText: "Smaller experiments and the source of my personal projects — ask me for a link, or",
@@ -173,35 +173,6 @@ const en = {
     noteText: "We can start there and work out the requirements together.",
   },
   projects: {
-    "workflow-automation": {
-      title: "Workflow Automation",
-      client: "Whale Services Co., Ltd.",
-      role: "Software developer",
-      tags: "Airtable · n8n · Softr",
-      summary: "Client apps and automated pipelines built on Airtable, Softr and n8n.",
-      lead: "Clients came with processes run by hand. I turned them into databases, apps and pipelines that run themselves.",
-      sections: [
-        {
-          heading: "Start with the requirements",
-          paragraphs: [
-            "Each project began with the client. I gathered and analysed their business requirements, then translated them into technical specifications and a system design before building anything.",
-          ],
-        },
-        {
-          heading: "Apps and automation",
-          paragraphs: [
-            "I built client-facing web applications with Softr as the frontend and designed the backend database architecture in Airtable.",
-            "With Airtable as the primary database, I designed automated operational pipelines in n8n that streamline internal processes, cutting manual tasks and improving operational efficiency.",
-          ],
-        },
-        {
-          heading: "Tested, then handed over",
-          paragraphs: [
-            "Every system went through full testing before deployment. After delivery I ran training sessions and supported clients so the new tools were adopted smoothly. Alongside this work I added features to and debugged Next.js e-commerce applications.",
-          ],
-        },
-      ],
-    },
     "photo-ecommerce": {
       title: "Photo E-commerce",
       client: "Personal project",

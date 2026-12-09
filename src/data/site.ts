@@ -22,15 +22,8 @@ export const site = {
 // รูปและข้อมูลของแต่ละโปรเจกต์ — ลำดับในนี้ = ลำดับที่แสดงบนเว็บ
 // ข้อความของโปรเจกต์ (ชื่อ, คำอธิบาย) อยู่ใน dictionary ใต้ key เดียวกับ slug
 // url = ลิงก์เว็บจริงของโปรเจกต์ (null = ไม่มี)
-// TODO: workflow-automation กับ photo-ecommerce ยังใช้รูปตัวอย่างจาก template
+// TODO: photo-ecommerce ยังใช้รูปตัวอย่างจาก template
 export const projectMedia = [
-  {
-    slug: "workflow-automation",
-    year: "2026",
-    cover: "/images/formwork-cover.jpg",
-    images: ["/images/formwork-1.jpg", "/images/formwork-2.jpg"],
-    url: null, // ยังไม่มีเว็บให้ดู
-  },
   {
     slug: "photo-ecommerce",
     year: "2026",
@@ -47,4 +40,4 @@ export const projectMedia = [
   },
 ] as const;
 
-export type ProjectSlug = (typeof projectMedia)[number]["slug"]; // "workflow-automation" | "photo-ecommerce" | ...
+export type ProjectSlug = (typeof projectMedia)[number]["slug"]; // "photo-ecommerce" | "pharmacy-ecommerce"
