@@ -28,6 +28,7 @@ const en = {
     caseStudy: "Case study",
     overview: { title: "Overview", client: "Context", year: "Year", role: "Role", disciplines: "Stack" },
     visitSite: "Visit live site ↗",
+    demo: { title: "Demo account", email: "Email", password: "Password", note: "Sample data only. Feel free to try anything." },
     projectImagery: "Project imagery",
     sayHello: "Say hello",
     builtWith: "Built with Next.js",
@@ -58,10 +59,10 @@ const en = {
     startConversation: "Start a conversation ↗",
   },
   work: {
-    label: "Two projects",
+    label: "Three projects",
     title: "Selected work, in full.",
     intro:
-      "A photo store and a team-built pharmacy store. Each one started with a requirement and ended with something tested and shipped.",
+      "A store back-office dashboard, a photo store and a team-built pharmacy store. Each one started with a requirement and ended with something tested and shipped.",
     open: "Open to new roles ↗",
     archive: "More code",
     archiveText: "Smaller experiments and the source of my personal projects — ask me for a link, or",
@@ -173,6 +174,41 @@ const en = {
     noteText: "We can start there and work out the requirements together.",
   },
   projects: {
+    "store-dashboard": {
+      title: "Store Dashboard",
+      client: "Personal project",
+      role: "Full-stack developer",
+      tags: "Next.js · Prisma · PostgreSQL · Better Auth",
+      summary: "A back-office dashboard for a small online shop: sales, orders, stock and shipping in one place.",
+      lead: "A Thai-language admin app that replaces spreadsheets and chat threads: shop staff record orders, stock is deducted automatically, and every parcel is tracked from packing to delivery.",
+      sections: [
+        {
+          heading: "The stack",
+          paragraphs: [
+            "Built with Next.js, TypeScript and Prisma on a Supabase PostgreSQL database. Better Auth handles admin login, Zod validates every form, and the UI uses Tailwind CSS, shadcn/ui and Recharts.",
+          ],
+        },
+        {
+          heading: "Orders and stock",
+          paragraphs: [
+            "Admins add, edit, search and filter orders. Each order holds its products, and saving it deducts stock automatically, so the inventory page always shows what is low, out of stock or discontinued.",
+          ],
+        },
+        {
+          heading: "Shipping and cash on delivery",
+          paragraphs: [
+            "The shipping page has a month calendar that shows customer names on each day, with tabs for parcels to send, parcels sent and COD payments still to collect.",
+            "Staff copy the address, record the carrier and tracking number, mark COD money as received, or log a returned parcel, using large colour-coded buttons that are easy to tap on a phone.",
+          ],
+        },
+        {
+          heading: "Sales at a glance",
+          paragraphs: [
+            "The overview shows today’s and this month’s sales, the average order value, COD money pending, a 30-day sales chart, units sold by month with the top five products, and returned parcels. Sales are counted in Thai time.",
+          ],
+        },
+      ],
+    },
     "photo-ecommerce": {
       title: "Photo E-commerce",
       client: "Personal project",
