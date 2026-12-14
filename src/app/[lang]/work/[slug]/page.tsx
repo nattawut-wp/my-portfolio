@@ -70,6 +70,21 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[s
               {ui.visitSite}
             </a>
           )}
+          {/* บัญชีทดสอบ — แสดงเฉพาะโปรเจกต์ที่ต้อง login และมี demo */}
+          {project.demo && (
+            <div className="mt-6 max-w-[420px] rounded-2xl border px-5 py-4 text-[14px]">
+              <p className="text-[10px] font-medium tracking-[0.18em] text-muted-foreground uppercase">
+                {ui.demo.title}
+              </p>
+              <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5">
+                <dt className="text-muted-foreground">{ui.demo.email}</dt>
+                <dd className="font-mono select-all">{project.demo.email}</dd>
+                <dt className="text-muted-foreground">{ui.demo.password}</dt>
+                <dd className="font-mono select-all">{project.demo.password}</dd>
+              </dl>
+              <p className="mt-3 text-[12px] text-muted-foreground">{ui.demo.note}</p>
+            </div>
+          )}
 
           <FadeIn className="mt-12">
             <FramedImage
@@ -118,7 +133,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[s
             </div>
           </div>
 
-          {/* รูปเพิ่มเติม 2 รูปคู่กัน */}
+          {/* รูปเพิ่มเติม เรียงเป็นตาราง 2 คอลัมน์ (มีกี่รูปก็ได้) */}
           <div className="mt-20 grid gap-6 sm:grid-cols-2">
             {project.images.map((src) => (
               <FadeIn key={src}>
